@@ -20,9 +20,18 @@
 }
 
 %%%%% titres (n'apparaissent que du côté français) %%%%%
-% \section*{...}, \subsection*{...}, \subsubsection*{...}
+% \section{...} : partie (son numéro I, II... n'est pas affiché, mais sert aux niveaux suivants)
+% \subsection{...} : I.1, I.2...   \subsubsection{...} : I.1.a, I.1.b...
+% avec une étoile (\section*{...} etc.) : titre sans numéro, comme dans l'ouverture
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\alph{subsubsection}}
 \titleformat{\section}
-{\Large\bfseries\scshape\filcenter\global\rappelchapitretrue}{\thesection}{5em}{}
+{\Large\bfseries\scshape\filcenter\global\rappelchapitretrue}{}{0pt}{}
+% chaque \section commence sur une nouvelle double page (grec et français ensemble)
+% (sauf la première, déjà en haut de page : sinon une double page blanche la précéderait)
+\newif\ifsectionsuivante
+\newcommand{\sectionbreak}{\ifsectionsuivante\clearpage\fi\global\sectionsuivantetrue}
 \titleformat{\subsection}
 {\large\bfseries\global\rappelchapitretrue}{\thesubsection}{1em}{}
 \titleformat{\subsubsection}
@@ -152,10 +161,10 @@
     >> mais par une révélation de Jésus Christ.}
 
 
-  \section*{PREMIÈRE PARTIE}
+  \section{PREMIÈRE PARTIE}
   \commentaire{Leçon tirée de l'expérience:\\la vérité de l'Évangile de Paul (1,13-2,21)}
-  \subsection*{Confirmation de la proposition par les évènements (1,13-2,14)}
-  \subsubsection*{La transformation d'une vie, signe de la vérité de l'Évangile fondé sur un don}
+  \subsection{Confirmation de la proposition par les évènements (1,13-2,14)}
+  \subsubsection{La transformation d'une vie, \\ signe de la vérité de l'Évangile fondé sur un don}
   \verset
   {Ἠκούσατε γὰρ τὴν ἐμὴν ἀναστροφήν ποτε ἐν τῷ Ἰουδαϊσμῷ,
     > ὅτι καθ’ ὑπερβολὴν ἐδίωκον τὴν ἐκκλησίαν τοῦ θεοῦ
@@ -171,10 +180,10 @@
     >> surpassant la plupart de ceux de mon âge et de ma race
     >> par mon zèle débordant pour les traditions de mes pères.}
   \verset
-  {Ὅτε δὲ εὐδόκησεν [ὁ θεὸς] ὁ ἀφορίσας με ἐκ κοιλίας μητρός μου
-    > καὶ καλέσας διὰ τῆς χάριτος αὐτοῦ}
-  {Mais, lorsque celui qui m’a mis à part depuis le sein de ma mère
-    > et m’a appelé par sa grâce
+  {Ὅτε δὲ εὐδόκησεν [ὁ θεὸς] ὁ ἀφορίσας με
+    > \textit{ἐκ κοιλίας μητρός μου καὶ καλέσα} διὰ τῆς χάριτος αὐτοῦ}
+  {Mais, lorsque celui qui m’a mis à part
+    > \textit{depuis le sein de ma mère et m’a appelé} par sa grâce
     a jugé bon}
   \verset
   {>> ἀποκαλύψαι τὸν υἱὸν αὐτοῦ ἐν ἐμοί,
@@ -228,128 +237,341 @@
   {καὶ ἐδόξαζον ἐν ἐμοὶ τὸν θεόν.}
   {et elles glorifiaient Dieu à mon sujet.}
 
-  \subsubsection*{La reconnaissance de la vérité de l'Évangile de Paul}
+  \subsubsection{La reconnaissance de la vérité de l'Évangile de Paul}
   \chapitre{2}
   \verset
-  {Ἔπειτα διὰ δεκατεσσάρων ἐτῶν πάλιν ἀνέβην εἰς Ἱεροσόλυμα μετὰ Βαρναβᾶ συμπαραλαβὼν καὶ Τίτον·}
-  {Ensuite, au bout de quatorze ans, je suis monté de nouveau à Jérusalem avec Barnabas; j’emmenai aussi Tite avec moi.}
+  {Ἔπειτα διὰ δεκατεσσάρων ἐτῶν πάλιν
+    > ἀνέβην εἰς Ἱεροσόλυμα μετὰ Βαρναβᾶ
+    > συμπαραλαβὼν καὶ Τίτον·}
+  {Ensuite, après quatorze ans,
+    > je suis monté de nouveau à Jérusalem avec Barnabas;
+    j’emmenai aussi Tite avec moi.}
   \verset
-  {ἀνέβην δὲ κατὰ ἀποκάλυψιν· καὶ ἀνεθέμην αὐτοῖς τὸ εὐαγγέλιον ὃ κηρύσσω ἐν τοῖς ἔθνεσιν, κατ’ ἰδίαν δὲ τοῖς δοκοῦσιν, μή πως εἰς κενὸν τρέχω ἢ ἔδραμον.}
-  {Or, j’y montai à la suite d’une révélation et je leur exposai l’Évangile que je prêche parmi les païens; je l’exposai aussi dans un entretien particulier aux personnes les plus considérées, de peur de courir ou d’avoir couru en vain.}
+  {ἀνέβην δὲ κατὰ ἀποκάλυψιν·
+    > καὶ ἀνεθέμην αὐτοῖς τὸ εὐαγγέλιον
+    >> ὃ κηρύσσω ἐν τοῖς ἔθνεσιν,
+    > κατ’ ἰδίαν δὲ τοῖς δοκοῦσιν,
+    >> μή πως εἰς κενὸν τρέχω ἢ ἔδραμον.}
+  {Or, j’y montai à la suite d’une révélation
+    > et je leur exposai l’Évangile
+    >> que je prêche parmi les païens;
+    > et en particulier à ceux qui paraissent (être en vue),
+    >> de peur de courir ou d’avoir couru en vain.}
   \verset
-  {ἀλλ’ οὐδὲ Τίτος ὁ σὺν ἐμοί, Ἕλλην ὤν, ἠναγκάσθη περιτμηθῆναι·}
-  {Mais on ne contraignit même pas Tite, mon compagnon, un Grec, à la circoncision;}
+  {ἀλλ’ οὐδὲ Τίτος
+    > ὁ σὺν ἐμοί Ἕλλην ὤν,
+    ἠναγκάσθη περιτμηθῆναι·}
+  {Mais on ne contraignit même pas Tite,
+    > mon compagnon, un Grec,
+    à la circoncision;}
   \verset
-  {διὰ δὲ τοὺς παρεισάκτους ψευδαδέλφους, οἵτινες παρεισῆλθον κατασκοπῆσαι τὴν ἐλευθερίαν ἡμῶν ἣν ἔχομεν ἐν Χριστῷ Ἰησοῦ, ἵνα ἡμᾶς καταδουλώσουσιν,}
-  {ç’aurait été à cause des faux frères, intrus qui, s’étant insinués, épiaient notre liberté, celle qui nous vient de Jésus Christ, afin de nous réduire en servitude.}
+  {διὰ δὲ τοὺς παρεισάκτους ψευδαδέλφους,
+    > οἵτινες παρεισῆλθον
+    > κατασκοπῆσαι τὴν ἐλευθερίαν ἡμῶν
+    >> ἣν ἔχομεν ἐν Χριστῷ Ἰησοῦ,
+    >>> ἵνα ἡμᾶς καταδουλώσουσιν,}
+  {cela aurait été à cause des faux frères, intrus qui,
+    > s’étant insinués,
+    > épiaient notre liberté,
+    >> celle qui nous vient de Jésus Christ,
+    >>> afin de nous réduire en servitude.}
   \verset
-  {οἷς οὐδὲ πρὸς ὥραν εἴξαμεν τῇ ὑποταγῇ, ἵνα ἡ ἀλήθεια τοῦ εὐαγγελίου διαμείνῃ πρὸς ὑμᾶς.}
-  {À ces gens-là nous ne nous sommes pas soumis, même pour une concession momentanée, afin que la vérité de l’Évangile fût maintenue pour vous.}
+  {οἷς οὐδὲ πρὸς ὥραν εἴξαμεν τῇ ὑποταγῇ,
+    ~
+    > ἵνα ἡ ἀλήθεια τοῦ εὐαγγελίου διαμείνῃ πρὸς ὑμᾶς.}
+  {À ces gens-là nous ne nous sommes pas soumis,
+    > même pour une concession momentanée,
+    > afin que la vérité de l’Évangile fût maintenue pour vous.}
   \verset
-  {Ἀπὸ δὲ τῶν δοκούντων εἶναί τι, – ὁποῖοί ποτε ἦσαν οὐδέν μοι διαφέρει· πρόσωπον [ὁ] θεὸς ἀνθρώπου οὐ λαμβάνει – ἐμοὶ γὰρ οἱ δοκοῦντες οὐδὲν προσανέθεντο,}
-  {Mais, en ce qui concerne les personnalités – ce qu’ils étaient alors, peu m’importe: Dieu ne regarde pas à la situation des hommes – ces personnages ne m’ont rien imposé de plus.}
+  {Ἀπὸ δὲ τῶν δοκούντων εἶναί τι,
+    > – ὁποῖοί ποτε ἦσαν οὐδέν μοι διαφέρει·
+    > πρόσωπον [ὁ] θεὸς ἀνθρώπου οὐ λαμβάνει –
+    ἐμοὶ γὰρ οἱ δοκοῦντες οὐδὲν προσανέθεντο,}
+  {Mais, en ce qui concerne ceux qui paraissent être quelque chose,
+    > – ce qu’ils étaient alors, peu m’importe:
+    Dieu ne regarde pas à la situation des hommes -
+    ceux qui paraissent (être) ne m’ont rien imposé de plus.}
   \verset
-  {ἀλλὰ τοὐναντίον ἰδόντες ὅτι πεπίστευμαι τὸ εὐαγγέλιον τῆς ἀκροβυστίας καθὼς Πέτρος τῆς περιτομῆς,}
-  {Au contraire, ils virent que l’évangélisation des incirconcis m’avait été confiée, comme à Pierre celle des circoncis,}
+  {ἀλλὰ τοὐναντίον ἰδόντες
+    > ὅτι πεπίστευμαι τὸ εὐαγγέλιον τῆς ἀκροβυστίας
+    > καθὼς Πέτρος τῆς περιτομῆς,}
+  {Au contraire, ils virent que
+    > l’évangélisation des incirconcis m’avait été confiée,
+    > comme à Pierre celle des circoncis,}
   \verset
-  {ὁ γὰρ ἐνεργήσας Πέτρῳ εἰς ἀποστολὴν τῆς περιτομῆς ἐνήργησεν καὶ ἐμοὶ εἰς τὰ ἔθνη,}
-  {– car celui qui avait agi en Pierre pour l’apostolat des circoncis avait aussi agi en moi en faveur des païens –}
+  {> ὁ γὰρ ἐνεργήσας Πέτρῳ
+    >> εἰς ἀποστολὴν τῆς περιτομῆς
+    > ἐνήργησεν καὶ ἐμοὶ εἰς τὰ ἔθνη,}
+  {> – car celui qui avait agi en Pierre
+    >> pour l’apostolat des circoncis
+    > avait aussi agi en moi en faveur des païens –}
   \verset
-  {καὶ γνόντες τὴν χάριν τὴν δοθεῖσάν μοι, Ἰάκωβος καὶ Κηφᾶς καὶ Ἰωάννης, οἱ δοκοῦντες στῦλοι εἶναι, δεξιὰς ἔδωκαν ἐμοὶ καὶ Βαρναβᾷ κοινωνίας, ἵνα ἡμεῖς εἰς τὰ ἔθνη, αὐτοὶ δὲ εἰς τὴν περιτομήν·}
-  {et, reconnaissant la grâce qui m’a été donnée, Jacques, Céphas et Jean, considérés comme des colonnes, nous donnèrent la main, à moi et à Barnabas, en signe de communion, afin que nous allions, nous vers les païens, eux vers les circoncis.}
+  {καὶ γνόντες τὴν χάριν τὴν δοθεῖσάν μοι,
+    Ἰάκωβος καὶ Κηφᾶς καὶ Ἰωάννης,
+    > οἱ δοκοῦντες στῦλοι εἶναι,
+    δεξιὰς ἔδωκαν ἐμοὶ καὶ Βαρναβᾷ
+    κοινωνίας,
+    > ἵνα ἡμεῖς εἰς τὰ ἔθνη,
+    > αὐτοὶ δὲ εἰς τὴν περιτομήν·}
+  {et, reconnaissant la grâce qui m’a été donnée,
+    Jacques, Céphas et Jean,
+    > considérés comme des colonnes,
+    nous donnèrent la main, à moi et à Barnabas,
+    en signe de communion,
+    > afin que nous allions nous vers les païens,
+    > eux vers les circoncis.}
   \verset
-  {μόνον τῶν πτωχῶν ἵνα μνημονεύωμεν, ὃ καὶ ἐσπούδασα αὐτὸ τοῦτο ποιῆσαι.}
-  {Simplement, nous aurions à nous souvenir des pauvres, ce que j’ai eu bien soin de faire.}
+  {μόνον τῶν πτωχῶν ἵνα μνημονεύωμεν,
+    > ὃ καὶ ἐσπούδασα αὐτὸ τοῦτο ποιῆσαι.}
+  {Simplement, nous aurions à nous souvenir des pauvres,
+    > ce que j’ai eu bien soin de faire.}
 
 
-  \subsubsection*{À Antioche, fidélité de Paul à l'Évangile reçu}
+  \subsubsection{À Antioche, fidélité de Paul à l'Évangile reçu}
   \verset
-  {Ὅτε δὲ ἦλθεν Κηφᾶς εἰς Ἀντιόχειαν, κατὰ πρόσωπον αὐτῷ ἀντέστην, ὅτι κατεγνωσμένος ἦν.}
-  {Mais, lorsque Céphas vint à Antioche, je me suis opposé à lui ouvertement, car il s’était mis dans son tort.}
+  {Ὅτε δὲ ἦλθεν Κηφᾶς εἰς Ἀντιόχειαν,
+    > κατὰ πρόσωπον αὐτῷ ἀντέστην,
+    >> ὅτι κατεγνωσμένος ἦν.}
+  {Or, lorsque Céphas vint à Antioche,
+    > je me suis opposé à lui ouvertement,
+    >> car il s’était mis dans son tort.}
   \verset
-  {πρὸ τοῦ γὰρ ἐλθεῖν τινας ἀπὸ Ἰακώβου μετὰ τῶν ἐθνῶν συνήσθιεν· ὅτε δὲ ἦλθον, ὑπέστελλεν καὶ ἀφώριζεν ἑαυτὸν φοβούμενος τοὺς ἐκ περιτομῆς.}
-  {En effet, avant que soient venus des gens envoyés par Jacques, il prenait ses repas avec les païens; mais, après leur arrivée, il se mit à se dérober et se tint à l’écart, par crainte des circoncis;}
+  {πρὸ τοῦ γὰρ ἐλθεῖν τινας ἀπὸ Ἰακώβου
+    > μετὰ τῶν ἐθνῶν συνήσθιεν·
+    ὅτε δὲ ἦλθον,
+    > ὑπέστελλεν καὶ ἀφώριζεν ἑαυτὸν
+    >> φοβούμενος τοὺς ἐκ περιτομῆς.}
+  {En effet, avant que soient venus des gens envoyés par Jacques,
+    > il prenait ses repas avec les païens;
+    mais, après leur arrivée,
+    > il se mit à se dérober et se tint à l’écart,
+    >> par crainte des circoncis;}
   \verset
-  {καὶ συνυπεκρίθησαν αὐτῷ [καὶ] οἱ λοιποὶ Ἰουδαῖοι, ὥστε καὶ Βαρναβᾶς συναπήχθη αὐτῶν τῇ ὑποκρίσει.}
-  {et les autres Juifs entrèrent dans son jeu, de sorte que Barnabas lui-même fut entraîné dans ce double jeu.}
+  {καὶ συνυπεκρίθησαν αὐτῷ [καὶ] οἱ λοιποὶ Ἰουδαῖοι,
+    > ὥστε καὶ Βαρναβᾶς
+    > συναπήχθη αὐτῶν τῇ ὑποκρίσει.}
+  {et les autres Juifs entrèrent dans son jeu,
+    > de sorte que Barnabas lui-même
+    > fut entraîné dans ce double jeu.}
   \verset
-  {ἀλλ’ ὅτε εἶδον ὅτι οὐκ ὀρθοποδοῦσιν πρὸς τὴν ἀλήθειαν τοῦ εὐαγγελίου, εἶπον τῷ Κηφᾷ ἔμπροσθεν πάντων· εἰ σὺ Ἰουδαῖος ὑπάρχων ἐθνικῶς καὶ οὐχὶ Ἰουδαϊκῶς ζῇς, πῶς τὰ ἔθνη ἀναγκάζεις ἰουδαΐζειν;}
-  {Mais, quand je vis qu’ils ne marchaient pas droit selon la vérité de l’Évangile, je dis à Céphas devant tout le monde: «Si toi qui es Juif, tu vis à la manière des païens et non à la juive, comment peux-tu contraindre les païens à se comporter en Juifs?»}
-  \subsection*{Une conviction: par la foi de Jésus Christ vient la justice qui fait entrer dans le peuple de Dieu}
+  {ἀλλ’ ὅτε εἶδον ὅτι οὐκ ὀρθοποδοῦσιν πρὸς τὴν ἀλήθειαν τοῦ εὐαγγελίου,
+    > εἶπον τῷ Κηφᾷ ἔμπροσθεν πάντων·
+    >> εἰ σὺ Ἰουδαῖος
+    >> ὑπάρχων ἐθνικῶς
+    >>> καὶ οὐχὶ Ἰουδαϊκῶς ζῇς,
+    >> πῶς τὰ ἔθνη
+    >> ἀναγκάζεις ἰουδαΐζειν;}
+  {Mais, quand je vis qu’ils ne marchaient pas droit selon la vérité de l’Évangile,
+    > je dis à Céphas devant tout le monde:
+    >> «~Si toi qui es Juif,
+    >> tu vis à la manière des païens
+    >>> et non à la juive,
+    >> comment peux-tu contraindre les païens
+    >> à se comporter en Juifs?~»}
+  \subsection{Une conviction~:\\ par la foi de Jésus Christ vient la justice,\\ qui fait entrer dans le peuple de Dieu}
   \verset
-  {Ἡμεῖς φύσει Ἰουδαῖοι καὶ οὐκ ἐξ ἐθνῶν ἁμαρτωλοί·}
-  {Nous sommes, nous, des Juifs de naissance et non pas des païens, ces pécheurs.}
+  {Ἡμεῖς φύσει Ἰουδαῖοι
+    καὶ οὐκ ἐξ ἐθνῶν ἁμαρτωλοί·}
+  {Nous sommes, nous, des Juifs de naissance
+    et non pas des pécheurs (issus) des nations.}
   \verset
-  {εἰδότες [δὲ] ὅτι οὐ δικαιοῦται ἄνθρωπος ἐξ ἔργων νόμου ἐὰν μὴ διὰ πίστεως Ἰησοῦ Χριστοῦ, καὶ ἡμεῖς εἰς Χριστὸν Ἰησοῦν ἐπιστεύσαμεν, ἵνα δικαιωθῶμεν ἐκ πίστεως Χριστοῦ καὶ οὐκ ἐξ ἔργων νόμου, ὅτι ἐξ ἔργων νόμου οὐ δικαιωθήσεται πᾶσα σάρξ.}
-  {Nous savons cependant que l’homme n’est pas justifié par les œuvres de la loi, mais seulement par la foi de Jésus Christ; nous avons cru, nous aussi, en Jésus Christ, afin d’être justifiés par la foi du Christ et non par les œuvres de la loi, parce que, par les œuvres de la loi, personne ne sera justifié.}
+  {εἰδότες [δὲ] ὅτι
+    οὐ δικαιοῦται ἄνθρωπος ἐξ ἔργων νόμου
+    ἐὰν μὴ διὰ πίστεως Ἰησοῦ Χριστοῦ,
+    καὶ ἡμεῖς εἰς Χριστὸν Ἰησοῦν ἐπιστεύσαμεν,
+    > ἵνα δικαιωθῶμεν ἐκ πίστεως Χριστοῦ
+    > καὶ οὐκ ἐξ ἔργων νόμου,
+    ὅτι ἐξ ἔργων νόμου
+    > / οὐ δικαιωθήσεται πᾶσα σάρξ.}
+  {Or, sachant que l’homme
+    n’est pas justifié par les œuvres de la Loi,
+    > mais seulement par la foi de Jésus Christ;
+    nous avons cru, nous aussi, en Jésus Christ,
+    > afin d’être justifiés par la foi du Christ
+    > et non par les œuvres de la Loi,
+    parce que, par les œuvres de la Loi,
+    > / aucune chair ne sera justifiée.}
   \verset
-  {εἰ δὲ ζητοῦντες δικαιωθῆναι ἐν Χριστῷ εὑρέθημεν καὶ αὐτοὶ ἁμαρτωλοί, ἆρα Χριστὸς ἁμαρτίας διάκονος; μὴ γένοιτο.}
-  {Mais si, en cherchant à être justifiés en Christ, nous avons été trouvés pécheurs nous aussi, Christ serait-il ministre du péché? Certes non.}
+  {εἰ δὲ ζητοῦντες δικαιωθῆναι ἐν Χριστῷ εὑρέθημεν
+    > καὶ αὐτοὶ ἁμαρτωλοί,
+    > ἆρα Χριστὸς ἁμαρτίας διάκονος;
+    μὴ γένοιτο.}
+  {Mais si, en cherchant à être justifiés en Christ,
+    > nous avons été trouvés pécheurs nous aussi,
+    > Christ serait-il ministre du péché~?
+    Certes non.}
   \verset
-  {εἰ γὰρ ἃ κατέλυσα ταῦτα πάλιν οἰκοδομῶ, παραβάτην ἐμαυτὸν συνιστάνω.}
-  {En effet, si je rebâtis ce que j’ai détruit, c’est moi qui me constitue transgresseur.}
+  {εἰ γὰρ ἃ κατέλυσα ταῦτα πάλιν οἰκοδομῶ,
+    > παραβάτην ἐμαυτὸν συνιστάνω.}
+  {En effet, si je rebâtis ce que j’ai détruit,
+    > c’est moi qui me constitue transgresseur.}
   \verset
-  {ἐγὼ γὰρ διὰ νόμου νόμῳ ἀπέθανον, ἵνα θεῷ ζήσω. Χριστῷ συνεσταύρωμαι·}
-  {Car moi, c’est par la loi que je suis mort à la loi afin de vivre pour Dieu. Avec le Christ, je suis un crucifié;}
+  {ἐγὼ γὰρ διὰ νόμου νόμῳ ἀπέθανον,
+    > ἵνα θεῷ ζήσω.
+    Χριστῷ συνεσταύρωμαι·}
+  {Car moi, c’est par la loi que je suis mort à la loi
+    > afin de vivre pour Dieu.
+    Avec le Christ, je suis un crucifié;}
   \verset
-  {ζῶ δὲ οὐκέτι ἐγώ, ζῇ δὲ ἐν ἐμοὶ Χριστός· ὃ δὲ νῦν ζῶ ἐν σαρκί, ἐν πίστει ζῶ τῇ τοῦ υἱοῦ τοῦ θεοῦ τοῦ ἀγαπήσαντός με καὶ παραδόντος ἑαυτὸν ὑπὲρ ἐμοῦ.}
-  {je vis, mais ce n’est plus moi, c’est Christ qui vit en moi. Car ma vie présente dans la chair, je la vis dans la foi au Fils de Dieu qui m’a aimé et s’est livré pour moi.}
+  {ζῶ δὲ οὐκέτι ἐγώ,
+    > ζῇ δὲ ἐν ἐμοὶ Χριστός·
+    ὃ δὲ νῦν ζῶ ἐν σαρκί,
+    > ἐν πίστει ζῶ
+    >> τῇ τοῦ υἱοῦ τοῦ θεοῦ
+    >>> τοῦ ἀγαπήσαντός με
+    >>> καὶ παραδόντος ἑαυτὸν ὑπὲρ ἐμοῦ.}
+  {moi, je ne vis plus,
+    > mais le Christ vit en moi.
+    Et ce que je vis maintenant dans la chair,
+    > je le vis dans la foi,
+    >> celle au Fils de Dieu
+    >>> qui m’a aimé
+    >>> et s’est livré pour moi.}
   \verset
-  {Οὐκ ἀθετῶ τὴν χάριν τοῦ θεοῦ· εἰ γὰρ διὰ νόμου δικαιοσύνη, ἄρα Χριστὸς δωρεὰν ἀπέθανεν.}
-  {Je ne rends pas inutile la grâce de Dieu; car si, par la loi, on atteint la justice, c’est donc pour rien que Christ est mort.}
+  {Οὐκ ἀθετῶ τὴν χάριν τοῦ θεοῦ·
+    εἰ γὰρ διὰ νόμου
+    > δικαιοσύνη,
+    ἄρα Χριστὸς δωρεὰν ἀπέθανεν.}
+  {Je ne rends pas inutile la grâce de Dieu;
+    car si, par la loi,
+    > on atteint la justice,
+    c’est donc pour rien que Christ est mort.}
 
+
+
+  \section{DEUXIÈME PARTIE}
+  %\commentaire{Leçon tirée de l'expérience:\\la vérité de l'Évangile de Paul (1,13-2,21)}
+  \subsection{De l'Esprit donné à la communauté, à la reconnaissance de la filiation adoptive (3,1-4,7)}
+  \subsubsection{Par l'écoute de la foi vient l'Esprit (3,1-5)}
   \chapitre{3}
   \verset
-  {Ὦ ἀνόητοι Γαλάται, τίς ὑμᾶς ἐβάσκανεν, οἷς κατ’ ὀφθαλμοὺς Ἰησοῦς Χριστὸς προεγράφη ἐσταυρωμένος;}
-  {Ô Galates stupides, qui vous a envoûtés alors que, sous vos yeux, a été exposé Jésus Christ crucifié?}
+  {Ὦ ἀνόητοι Γαλάται,
+    τίς ὑμᾶς ἐβάσκανεν, οἷς κατ’ ὀφθαλμοὺς
+    > Ἰησοῦς Χριστὸς προεγράφη ἐσταυρωμένος;}
+  {Ô Galates stupides,
+    qui vous a envoûtés alors que, sous vos yeux,
+    > a été exposé Jésus Christ crucifié~?}
   \verset
-  {τοῦτο μόνον θέλω μαθεῖν ἀφ’ ὑμῶν· ἐξ ἔργων νόμου τὸ πνεῦμα ἐλάβετε ἢ ἐξ ἀκοῆς πίστεως;}
-  {Éclairez-moi simplement sur ce point: Est-ce en raison de la pratique de la loi que vous avez reçu l’Esprit, ou parce que vous avez écouté le message de la foi?}
+  {τοῦτο μόνον θέλω μαθεῖν ἀφ’ ὑμῶν·
+    >ἐξ ἔργων νόμου
+    >> τὸ πνεῦμα ἐλάβετε
+    >ἢ ἐξ ἀκοῆς πίστεως;}
+  {Éclairez-moi simplement sur ce point:
+    >Est-ce à partir des œuvres de la Loi
+    >> que vous avez reçu l’Esprit,
+    >ou à partir de l’écoute de la foi~?}
   \verset
-  {οὕτως ἀνόητοί ἐστε, ἐναρξάμενοι πνεύματι νῦν σαρκὶ ἐπιτελεῖσθε;}
-  {Êtes-vous stupides à ce point? Vous qui d’abord avez commencé par l’Esprit, est-ce la chair maintenant qui vous mène à la perfection?}
+  {οὕτως ἀνόητοί ἐστε,
+    > ἐναρξάμενοι πνεύματι
+    > νῦν σαρκὶ ἐπιτελεῖσθε;}
+  {Êtes-vous stupides à ce point~?
+    > Vous qui d’abord avez commencé par l’Esprit,
+    > maintenant c’est par la chair que vous achevez~?}
   \verset
-  {τοσαῦτα ἐπάθετε εἰκῇ; εἴ γε καὶ εἰκῇ.}
-  {Avoir fait tant d’expériences en vain! Et encore, si c’était en vain!}
+  {τοσαῦτα ἐπάθετε εἰκῇ;
+    εἴ γε καὶ εἰκῇ.}
+  {Avoir fait tant d’expériences en vain!
+    Et encore, si c’était en vain~!}
   \verset
-  {ὁ οὖν ἐπιχορηγῶν ὑμῖν τὸ πνεῦμα καὶ ἐνεργῶν δυνάμεις ἐν ὑμῖν, ἐξ ἔργων νόμου ἢ ἐξ ἀκοῆς πίστεως;}
-  {Celui qui vous dispense l’Esprit et opère parmi vous des miracles, le fait-il donc en raison de la pratique de la loi ou parce que vous avez écouté le message de la foi?}
+  {ὁ οὖν ἐπιχορηγῶν ὑμῖν τὸ πνεῦμα
+    > καὶ ἐνεργῶν δυνάμεις ἐν ὑμῖν,
+    ἐξ ἔργων νόμου
+    > ἢ ἐξ ἀκοῆς πίστεως;}
+  {Celui qui vous dispense l’Esprit
+    > et opère parmi vous des miracles,
+    (le fait-il) à partir des œuvres de la Loi
+    > ou de l’écoute de la foi~?}
+
+  \subsubsection{Comme Abraham, ses fils proviennent de la foi (3,6-14)}
   \verset
-  {Καθὼς Ἀβραὰμ ἐπίστευσεν τῷ θεῷ, καὶ ἐλογίσθη αὐτῷ εἰς δικαιοσύνην·}
-  {Puisque Abraham eut foi en Dieu et que cela lui fut compté comme justice,}
+  {Καθὼς Ἀβραὰμ ἐπίστευσεν τῷ θεῷ,
+    > καὶ ἐλογίσθη αὐτῷ εἰς δικαιοσύνην·}
+  {Puisque Abraham eut foi en Dieu
+    > et que cela lui fut compté comme justice,}
   \verset
-  {γινώσκετε ἄρα ὅτι οἱ ἐκ πίστεως, οὗτοι υἱοί εἰσιν Ἀβραάμ.}
-  {comprenez-le donc: ce sont les croyants qui sont fils d’Abraham.}
+  {γινώσκετε ἄρα
+    > ὅτι οἱ ἐκ πίστεως, οὗτοι υἱοί εἰσιν Ἀβραάμ.}
+  {comprenez-le donc:
+    > ce sont les croyants qui sont fils d’Abraham.}
   \verset
-  {προϊδοῦσα δὲ ἡ γραφὴ ὅτι ἐκ πίστεως δικαιοῖ τὰ ἔθνη ὁ θεός, προευηγγελίσατο τῷ Ἀβραὰμ ὅτι ἐνευλογηθήσονται ἐν σοὶ πάντα τὰ ἔθνη·}
-  {D’ailleurs l’Écriture, prévoyant que Dieu justifierait les païens par la foi, a annoncé d’avance à Abraham cette bonne nouvelle: Toutes les nations seront bénies en toi.}
+  {προϊδοῦσα δὲ ἡ γραφὴ
+    > ὅτι ἐκ πίστεως δικαιοῖ τὰ ἔθνη ὁ θεός,
+    προευηγγελίσατο τῷ Ἀβραὰμ
+    > ὅτι \textit{ἐνευλογηθήσονται ἐν σοὶ πάντα τὰ ἔθνη·}}
+  {D’ailleurs l’Écriture,
+    > prévoyant que Dieu justifierait les païens par la foi,
+    a annoncé d’avance à Abraham cette bonne nouvelle~:
+    > / Toutes les nations seront bénies en toi.}
   \verset
-  {ὥστε οἱ ἐκ πίστεως εὐλογοῦνται σὺν τῷ πιστῷ Ἀβραάμ.}
-  {Ainsi donc, ceux qui sont croyants sont bénis avec Abraham, le croyant.}
+  {ὥστε οἱ ἐκ πίστεως
+    > εὐλογοῦνται σὺν τῷ πιστῷ Ἀβραάμ.}
+  {de sorte que, ceux qui sont croyants
+    > sont bénis avec Abraham, le croyant.}
   \verset
-  {Ὅσοι γὰρ ἐξ ἔργων νόμου εἰσίν, ὑπὸ κατάραν εἰσίν· γέγραπται γὰρ ὅτι ἐπικατάρατος πᾶς ὃς οὐκ ἐμμένει πᾶσιν τοῖς γεγραμμένοις ἐν τῷ βιβλίῳ τοῦ νόμου τοῦ ποιῆσαι αὐτά.}
-  {Car les pratiquants de la loi sont tous sous le coup de la malédiction, puisqu’il est écrit: Maudit soit quiconque ne persévère pas dans l’accomplissement de tout ce qui est écrit dans le livre de la loi.}
+  {Ὅσοι γὰρ ἐξ ἔργων νόμου εἰσίν, ὑπὸ κατάραν εἰσίν·
+    γέγραπται γὰρ ὅτι
+    > / ἐπικατάρατος πᾶς ὃς οὐκ ἐμμένει
+    > / πᾶσιν τοῖς γεγραμμένοις ἐν τῷ βιβλίῳ τοῦ νόμου
+    > / τοῦ ποιῆσαι αὐτά.}
+  {Car les pratiquants de la loi sont tous sous le coup de la malédiction,
+    puisqu’il est écrit:
+    > / Maudit soit quiconque ne reste pas fidèle
+    > / à tous les (commandements) écrits dans le livre de la Loi
+    > / pour les mettre en œuvre~;}
   \verset
-  {ὅτι δὲ ἐν νόμῳ οὐδεὶς δικαιοῦται παρὰ τῷ θεῷ δῆλον, ὅτι ὁ δίκαιος ἐκ πίστεως ζήσεται·}
-  {Il est d’ailleurs évident que, par la loi, nul n’est justifié devant Dieu, puisque celui qui est juste par la foi vivra.}
+  {ὅτι δὲ ἐν νόμῳ οὐδεὶς δικαιοῦται παρὰ τῷ θεῷ δῆλον,
+    ὅτι \textit{ὁ δίκαιος ἐκ πίστεως ζήσεται·}}
+  {(le fait ) que par la Loi personne n'est justifié devant Dieu est évident,
+    puisque \textit{celui qui est juste par la foi vivra}.}
   \verset
-  {ὁ δὲ νόμος οὐκ ἔστιν ἐκ πίστεως, ἀλλ’ ὁ ποιήσας αὐτὰ ζήσεται ἐν αὐτοῖς.}
-  {Or le régime de la loi ne procède pas de la foi; pour elle, celui qui accomplira les prescriptions de cette loi en vivra.}
+  {ὁ δὲ νόμος οὐκ ἔστιν ἐκ πίστεως,
+    ἀλλ’ \textit{ὁ ποιήσας αὐτὰ ζήσεται ἐν αὐτοῖς.}}
+  {Or la Loi n’est pas à partir de la foi,
+    mais \textit{celui qui les a mis en œuvre vivra par eux}.}
   \verset
-  {Χριστὸς ἡμᾶς ἐξηγόρασεν ἐκ τῆς κατάρας τοῦ νόμου γενόμενος ὑπὲρ ἡμῶν κατάρα, ὅτι γέγραπται· ἐπικατάρατος πᾶς ὁ κρεμάμενος ἐπὶ ξύλου,}
-  {Christ a payé pour nous libérer de la malédiction de la loi, en devenant lui-même malédiction pour nous, puisqu’il est écrit: Maudit quiconque est pendu au bois.}
+  {Χριστὸς ἡμᾶς ἐξηγόρασεν ἐκ τῆς κατάρας τοῦ νόμου
+    > γενόμενος ὑπὲρ ἡμῶν κατάρα,
+    > ὅτι γέγραπται·
+    >> / ἐπικατάρατος πᾶς ὁ κρεμάμενος ἐπὶ ξύλου,}
+  {Christ nous a rachetés de la malédiction de la Loi,
+    > en devenant lui-même malédiction pour nous,
+    > puisqu’il est écrit:
+    >> / Maudit quiconque est pendu au bois,}
   \verset
-  {ἵνα εἰς τὰ ἔθνη ἡ εὐλογία τοῦ Ἀβραὰμ γένηται ἐν Χριστῷ Ἰησοῦ, ἵνα τὴν ἐπαγγελίαν τοῦ πνεύματος λάβωμεν διὰ τῆς πίστεως.}
-  {Cela pour que la bénédiction d’Abraham parvienne aux païens en Jésus Christ, et qu’ainsi nous recevions, par la foi, l’Esprit, objet de la promesse.}
+  {> ἵνα εἰς τὰ ἔθνη ἡ εὐλογία τοῦ Ἀβραὰμ
+    >> γένηται ἐν Χριστῷ Ἰησοῦ,
+    >ἵνα τὴν ἐπαγγελίαν τοῦ πνεύματος λάβωμεν διὰ τῆς πίστεως.}
+  {> afin que (ce soit) pour les nations (que) la bénédiction d’Abraham
+    >> advienne en Christ Jésus,
+    > afin que nous recevions la promesse de l’Esprit par la foi.}
+
+  \subsubsection{De la descendance «~une» aux frères qui sont «un» en Christ (3,15-29)}
   \verset
-  {Ἀδελφοί, κατὰ ἄνθρωπον λέγω· ὅμως ἀνθρώπου κεκυρωμένην διαθήκην οὐδεὶς ἀθετεῖ ἢ ἐπιδιατάσσεται.}
-  {Frères, partons des usages humains: un simple testament humain, s’il est en règle, personne ne l’annule ni ne le complète.}
+  {Ἀδελφοί, κατὰ ἄνθρωπον λέγω·
+  > ὅμως ἀνθρώπου κεκυρωμένην διαθήκην
+  > οὐδεὶς ἀθετεῖ ἢ ἐπιδιατάσσεται.}
+  {Frères, partons des usages humains:
+  > un simple testament humain, s’il est en règle,
+  > personne ne l’annule ni ne le complète.}
   \verset
-  {τῷ δὲ Ἀβραὰμ ἐρρέθησαν αἱ ἐπαγγελίαι καὶ τῷ σπέρματι αὐτοῦ. οὐ λέγει· καὶ τοῖς σπέρμασιν, ὡς ἐπὶ πολλῶν ἀλλ’ ὡς ἐφ’ ἑνός· καὶ τῷ σπέρματί σου, ὅς ἐστιν Χριστός.}
-  {Eh bien, c’est à Abraham que les promesses ont été faites, et à sa descendance. Il n’est pas dit: «et aux descendances», comme s’il s’agissait de plusieurs, mais c’est d’une seule qu’il s’agit: et à ta descendance, c’est-à-dire Christ.}
+  {τῷ δὲ Ἀβραὰμ ἐρρέθησαν αἱ ἐπαγγελίαι καὶ τῷ σπέρματι αὐτοῦ.
+  οὐ λέγει· καὶ τοῖς σπέρμασιν,
+  > ὡς ἐπὶ πολλῶν
+  ἀλλ’ ὡς ἐφ’ ἑνός·
+  > / καὶ τῷ σπέρματί σου,
+  ὅς ἐστιν Χριστός.}
+  {Eh bien, c’est à Abraham que les promesses ont été faites, et à sa descendance.
+  Il n’est pas dit: «et aux descendances»,
+  > comme s’il s’agissait de plusieurs,
+  mais c’est d’une seule qu’il s’agit:
+  >/  et à ta descendance,
+  qui est le Christ.}
   \verset
-  {τοῦτο δὲ λέγω· διαθήκην προκεκυρωμένην ὑπὸ τοῦ θεοῦ ὁ μετὰ τετρακόσια καὶ τριάκοντα ἔτη γεγονὼς νόμος οὐκ ἀκυροῖ εἰς τὸ καταργῆσαι τὴν ἐπαγγελίαν.}
-  {Voici donc ma pensée: un testament en règle a d’abord été établi par Dieu. La loi, venue quatre cent trente ans plus tard, ne l’abroge pas, ce qui rendrait vaine la promesse.}
+  {τοῦτο δὲ λέγω·
+  > διαθήκην προκεκυρωμένην ὑπὸ τοῦ θεοῦ ὁ μετὰ τετρακόσια καὶ τριάκοντα ἔτη γεγονὼς νόμος οὐκ ἀκυροῖ εἰς τὸ καταργῆσαι τὴν ἐπαγγελίαν.}
+  {Voici donc ma pensée:
+  > un testament en règle a d’abord été établi par Dieu.
+  La Loi, venue quatre cent trente ans plus tard, ne l’abroge pas, ce qui rendrait vaine la promesse.}
   \verset
   {εἰ γὰρ ἐκ νόμου ἡ κληρονομία, οὐκέτι ἐξ ἐπαγγελίας· τῷ δὲ Ἀβραὰμ δι’ ἐπαγγελίας κεχάρισται ὁ θεός.}
   {Car, si c’est par la loi que s’obtient l’héritage, ce n’est plus par la promesse. Or, c’est au moyen d’une promesse que Dieu a accordé sa grâce à Abraham.}
