@@ -16,7 +16,8 @@
   left=10mm,
   right=10mm,
   top=15mm,
-  bottom=15mm
+  bottom=15mm,
+  footskip=8mm % distance entre le bas du texte et le numéro de page
 }
 
 %%%%% titres (n'apparaissent que du côté français) %%%%%
@@ -52,6 +53,8 @@
 
 \pagestyle{fancy}
 \fancyhf{} % Efface les en-têtes et pieds de page par défaut
+% numéro de page du côté extérieur : à gauche (L) sur les pages paires (E), à droite (R) sur les impaires (O)
+\fancyfoot[LE,RO]{\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0pt} % Supprime la ligne horizontale en haut de chaque page
 
 % page 1 blanche : le grec doit commencer sur une page paire (à gauche)
@@ -110,6 +113,7 @@
   {>>>> ᾧ ἡ δόξα εἰς τοὺς αἰῶνας τῶν αἰώνων, ἀμήν.}
   {>>>> à qui est la gloire pour les siècles des siècles. Amen.}
 
+  \clearpage
   \subsubsection{Exorde: l'intangibilité de l'Évangile paulinien}
   % Ga 1,6
   \verset
@@ -134,21 +138,21 @@
   {ἀλλὰ καὶ ἐὰν ἡμεῖς ἢ ἄγγελος ἐξ οὐρανοῦ
     εὐαγγελίζηται [ὑμῖν]
     > παρ’ ὃ εὐηγγελισάμεθα ὑμῖν,
-    >> ἀνάθεμα ἔστω.}
+    ἀνάθεμα ἔστω.}
   {Mais si nous ou un ange du ciel,
     (vous) annonçait un évangile
     > différent de celui que nous vous avons annoncé,
-    >> qu’il soit anathème!}
+    qu’il soit anathème!}
   % Ga 1,9
   \verset
   {ὡς προειρήκαμεν καὶ ἄρτι πάλιν λέγω·
     > εἴ τις ὑμᾶς εὐαγγελίζεται
     >>παρ’ ὃ παρελάβετε,
-    >> ἀνάθεμα ἔστω.}
+    ἀνάθεμα ἔστω.}
   {Nous l’avons déjà dit, et je le dis de nouveau maintenant:
     > si quelqu’un vous annonce un évangile
     >>différent de celui que vous avez reçu,
-    >> qu’il soit anathème!}
+    qu’il soit anathème!}
   \bigskip
   % Ga 1,10
   \verset
@@ -173,10 +177,10 @@
   \verset
   {οὐδὲ γὰρ ἐγὼ παρὰ ἀνθρώπου
     > παρέλαβον αὐτὸ οὔτε ἐδιδάχθην,
-    >> ἀλλὰ δι’ ἀποκαλύψεως Ἰησοῦ Χριστοῦ.}
+    ἀλλὰ δι’ ἀποκαλύψεως Ἰησοῦ Χριστοῦ.}
   {et d’ailleurs, ce n’est pas par un homme
     > qu’il m’a été transmis ni enseigné,
-    >> mais par une révélation de Jésus Christ.}
+    mais par une révélation de Jésus Christ.}
 
 
   \section{PREMIÈRE PARTIE}
@@ -228,10 +232,10 @@
   \verset
   {Ἔπειτα μετὰ ἔτη τρία ἀνῆλθον εἰς Ἱεροσόλυμα
     > ἱστορῆσαι Κηφᾶν
-    > καὶ ἐπέμεινα πρὸς αὐτὸν ἡμέρας δεκαπέντε,}
+    καὶ ἐπέμεινα πρὸς αὐτὸν ἡμέρας δεκαπέντε,}
   {Ensuite, trois ans après, je suis monté à Jérusalem
     > pour faire la connaissance de Céphas
-    > et je suis resté quinze jours auprès de lui,}
+    et je suis resté quinze jours auprès de lui,}
   % Ga 1,19
   \verset
   {ἕτερον δὲ τῶν ἀποστόλων οὐκ εἶδον
@@ -305,12 +309,12 @@
     > οἵτινες παρεισῆλθον
     > κατασκοπῆσαι τὴν ἐλευθερίαν ἡμῶν
     >> ἣν ἔχομεν ἐν Χριστῷ Ἰησοῦ,
-    >>> ἵνα ἡμᾶς καταδουλώσουσιν,}
+    >> ἵνα ἡμᾶς καταδουλώσουσιν,}
   {cela aurait été à cause des faux frères, intrus qui,
     > s’étant insinués,
     > épiaient notre liberté,
     >> celle que nous avons en Christ Jésus,
-    >>> afin de nous réduire en servitude.}
+    >> afin de nous réduire en servitude.}
   % Ga 2,5
   \verset
   {οἷς οὐδὲ πρὸς ὥραν εἴξαμεν τῇ ὑποταγῇ,
@@ -352,14 +356,14 @@
     Ἰάκωβος καὶ Κηφᾶς καὶ Ἰωάννης,
     > οἱ δοκοῦντες στῦλοι εἶναι,
     δεξιὰς ἔδωκαν ἐμοὶ καὶ Βαρναβᾷ
-    κοινωνίας,
+    > κοινωνίας,
     > ἵνα ἡμεῖς εἰς τὰ ἔθνη,
     > αὐτοὶ δὲ εἰς τὴν περιτομήν·}
   {et, reconnaissant la grâce qui m’a été donnée,
     Jacques, Céphas et Jean,
     > ceux qui sont considérés comme des colonnes,
     nous donnèrent la main, à moi et à Barnabas,
-    en signe de communion,
+    > en signe de communion,
     > afin que nous allions, nous, vers les nations,
     > eux vers les circoncis.}
   % Ga 2,10
@@ -418,7 +422,8 @@
     >>> et non à la juive,
     >> comment peux-tu contraindre les païens
     >> à se comporter en Juifs?~»}
-  \subsection{Une conviction~:\\ par la foi de Jésus Christ vient la justice,\\ qui fait entrer dans le peuple de Dieu}
+  \clearpage
+  \subsection{Une conviction~: par la foi de Jésus Christ vient la justice qui fait entrer dans le peuple de Dieu}
   % Ga 2,15
   \verset
   {Ἡμεῖς φύσει Ἰουδαῖοι
@@ -428,16 +433,16 @@
   % Ga 2,16
   \verset
   {εἰδότες [δὲ] ὅτι
-    οὐ δικαιοῦται ἄνθρωπος ἐξ ἔργων νόμου
-    > ἐὰν μὴ διὰ πίστεως Ἰησοῦ Χριστοῦ,
+    > οὐ δικαιοῦται ἄνθρωπος ἐξ ἔργων νόμου
+    >> ἐὰν μὴ διὰ πίστεως Ἰησοῦ Χριστοῦ,
     καὶ ἡμεῖς εἰς Χριστὸν Ἰησοῦν ἐπιστεύσαμεν,
     > ἵνα δικαιωθῶμεν ἐκ πίστεως Χριστοῦ
     > καὶ οὐκ ἐξ ἔργων νόμου,
     ὅτι ἐξ ἔργων νόμου
     > / οὐ δικαιωθήσεται πᾶσα σάρξ.}
   {Or, sachant que l’homme
-    n’est pas justifié à partir des œuvres de la Loi,
-    > mais seulement par la foi de Jésus Christ;
+    > n’est pas justifié à partir des œuvres de la Loi,
+    >> mais seulement par la foi de Jésus Christ;
     nous avons cru, nous aussi, en Christ Jésus,
     > afin d’être justifiés à partir de la foi du Christ
     > et non à partir des œuvres de la Loi,
@@ -498,7 +503,7 @@
 
   \section{DEUXIÈME PARTIE}
   \commentaire{Preuve scripturaire: l'identité des Galates (3,1 - 5,1)}
-  \subsection{De l'Esprit donné à la communauté, à la reconnaissance de la filiation adoptive (3,1 - 4,7)}
+  \subsection{De l'Esprit donné à la communauté à la reconnaissance de la filiation adoptive (3,1 - 4,7)}
   \subsubsection{Par l'écoute de la foi vient l'Esprit (3,1-5)}
   \chapitre{3}
   % Ga 3,1
@@ -536,14 +541,15 @@
   % Ga 3,5
   \verset
   {ὁ οὖν ἐπιχορηγῶν ὑμῖν τὸ πνεῦμα
-    > καὶ ἐνεργῶν δυνάμεις ἐν ὑμῖν,
-    ἐξ ἔργων νόμου
+    καὶ ἐνεργῶν δυνάμεις ἐν ὑμῖν,
+    > ἐξ ἔργων νόμου
     > ἢ ἐξ ἀκοῆς πίστεως;}
   {Celui qui vous dispense l’Esprit
-    > et opère parmi vous des miracles,
-    (le fait-il) à partir des œuvres de la Loi
+    et opère parmi vous des miracles,
+    > (le fait-il) à partir des œuvres de la Loi
     > ou de l’écoute de la foi~?}
 
+  \clearpage
   \subsubsection{Comme Abraham, ses fils proviennent de la foi (3,6 - 14)}
   % Ga 3,6
   \verset
@@ -590,15 +596,15 @@
   % Ga 3,11
   \verset
   {ὅτι δὲ ἐν νόμῳ οὐδεὶς δικαιοῦται παρὰ τῷ θεῷ δῆλον,
-    ὅτι \textit{ὁ δίκαιος ἐκ πίστεως ζήσεται·}}
+    > ὅτι \textit{ὁ δίκαιος ἐκ πίστεως ζήσεται·}}
   {(le fait) que par la Loi personne n'est justifié devant Dieu est évident,
-    puisque \textit{celui qui est juste à partir de la foi vivra}.}
+    > puisque \textit{celui qui est juste à partir de la foi vivra}.}
   % Ga 3,12
   \verset
   {ὁ δὲ νόμος οὐκ ἔστιν ἐκ πίστεως,
-    ἀλλ’ \textit{ὁ ποιήσας αὐτὰ ζήσεται ἐν αὐτοῖς.}}
+    > ἀλλ’ \textit{ὁ ποιήσας αὐτὰ ζήσεται ἐν αὐτοῖς.}}
   {Or la Loi n’est pas à partir de la foi,
-    mais \textit{celui qui les a mis en œuvre vivra par eux}.}
+    > mais \textit{celui qui les a mis en œuvre vivra par eux}.}
   % Ga 3,13
   \verset
   {Χριστὸς ἡμᾶς ἐξηγόρασεν ἐκ τῆς κατάρας τοῦ νόμου
@@ -618,6 +624,7 @@
     >> advienne en Christ Jésus,
     > afin que nous recevions la promesse de l’Esprit par la foi.}
 
+  \clearpage
   \subsubsection{De la descendance «~une» aux frères qui sont «un» en Christ (3,15 - 29)}
   % Ga 3,15
   \verset
@@ -631,14 +638,16 @@
   \verset
   {τῷ δὲ Ἀβραὰμ ἐρρέθησαν αἱ ἐπαγγελίαι
     >καὶ τῷ σπέρματι αὐτοῦ.
-    οὐ λέγει· καὶ τοῖς σπέρμασιν,
+    οὐ λέγει·
+    > καὶ τοῖς σπέρμασιν,
     > ὡς ἐπὶ πολλῶν
     ἀλλ’ ὡς ἐφ’ ἑνός·
     > / καὶ τῷ σπέρματί σου,
     ὅς ἐστιν Χριστός.}
   {Eh bien, c’est à Abraham que les promesses ont été faites,
     >et à sa descendance.
-    Il n’est pas dit: «et aux descendances»,
+    Il n’est pas dit:
+    > «et aux descendances»,
     > comme s’il s’agissait de plusieurs,
     mais c’est d’une seule qu’il s’agit:
     >/  et à ta descendance,
@@ -650,11 +659,11 @@
   {τοῦτο δὲ λέγω·
     > διαθήκην προκεκυρωμένην ὑπὸ τοῦ θεοῦ
     > ὁ μετὰ τετρακόσια καὶ τριάκοντα ἔτη γεγονὼς νόμος οὐκ ἀκυροῖ
-    > εἰς τὸ καταργῆσαι τὴν ἐπαγγελίαν.}
+    >> εἰς τὸ καταργῆσαι τὴν ἐπαγγελίαν.}
   {Voici donc ma pensée:
     >un testament en règle a d’abord été établi par Dieu.
     >La Loi, venue quatre cent trente ans plus tard ne l’abroge pas,
-    >ce qui rendrait vaine la promesse.}
+    >> ce qui rendrait vaine la promesse.}
   % Ga 3,18
   \verset
   {εἰ γὰρ ἐκ νόμου ἡ κληρονομία,
@@ -667,12 +676,12 @@
   \verset
   {Τί οὖν ὁ νόμος;
     τῶν παραβάσεων χάριν προσετέθη,
-    ἄχρις οὗ ἔλθῃ τὸ σπέρμα ᾧ ἐπήγγελται,
-    διαταγεὶς δι’ ἀγγέλων ἐν χειρὶ μεσίτου.}
+    > ἄχρις οὗ ἔλθῃ τὸ σπέρμα ᾧ ἐπήγγελται,
+    > διαταγεὶς δι’ ἀγγέλων ἐν χειρὶ μεσίτου.}
   {Dès lors, pourquoi la Loi?
     (C'est) à cause des transgressions (qu') elle fut adjointe,
-    jusqu'au moment où vint la descendance à qui (l'héritage) fut promis:
-    prescrite par des anges dans (la) main d'un médiateur.}
+    > jusqu'au moment où vint la descendance à qui (l'héritage) fut promis:
+    > prescrite par des anges dans (la) main d'un médiateur.}
   % Ga 3,20
   \verset
   {ὁ δὲ μεσίτης ἑνὸς οὐκ ἔστιν,
@@ -703,15 +712,15 @@
     > afin que la promesse,
     >> à partir de la foi en Jésus Christ,
     > fût donnée à ceux qui croient.}
-  \bigskip
+  \clearpage
   % Ga 3,23
   \verset
   {Πρὸ τοῦ δὲ ἐλθεῖν τὴν πίστιν
     ὑπὸ νόμον ἐφρουρούμεθα
-    συγκλειόμενοι εἰς τὴν μέλλουσαν πίστιν ἀποκαλυφθῆναι,}
+    > συγκλειόμενοι εἰς τὴν μέλλουσαν πίστιν ἀποκαλυφθῆναι,}
   {Avant la venue de la foi,
     nous étions gardés soumis à la Loi,
-    en captivité en vue de la foi qui devait être révélée,}
+    > en captivité en vue de la foi qui devait être révélée,}
   % Ga 3,24
   \verset
   {ὥστε ὁ νόμος παιδαγωγὸς ἡμῶν γέγονεν εἰς Χριστόν,
@@ -739,13 +748,13 @@
     >vous avez revêtu Christ.}
   % Ga 3,28
   \verset
-  {οὐκ ἔνι Ἰουδαῖος οὐδὲ Ἕλλην,
+  {>οὐκ ἔνι Ἰουδαῖος οὐδὲ Ἕλλην,
     >οὐκ ἔνι δοῦλος οὐδὲ ἐλεύθερος,
-    >>οὐκ ἔνι ἄρσεν καὶ θῆλυ·
+    >οὐκ ἔνι ἄρσεν καὶ θῆλυ·
     πάντες γὰρ ὑμεῖς εἷς ἐστε ἐν Χριστῷ Ἰησοῦ.}
-  {Il n’y a plus ni Juif, ni Grec;
+  {>Il n’y a plus ni Juif, ni Grec;
     >il n’y a plus ni esclave, ni homme libre;
-    >>il n’y a plus l’homme et la femme;
+    >il n’y a plus l’homme et la femme;
     car tous, vous n’êtes qu’un en Christ Jésus.}
   % Ga 3,29
   \verset
@@ -756,6 +765,7 @@
     >c’est donc que vous êtes la descendance d’Abraham;
     >>héritiers selon (la) promesse.}
 
+  \clearpage
   \subsubsection{De la condition d'esclave à l'adoption filiale (4,1-7)}
   \chapitre{4}
   % Ga 4,1
@@ -763,11 +773,11 @@
   {Λέγω δέ,
     >ἐφ’ ὅσον χρόνον ὁ κληρονόμος νήπιός ἐστιν,
     >οὐδὲν διαφέρει δούλου
-    >κύριος πάντων ὤν,}
+    >> κύριος πάντων ὤν,}
   {Or je dis:
     >aussi longtemps que l’héritier est un enfant,
     >il ne diffère en rien d’un esclave,
-    >(même) étant maître de tout;}
+    >> (même) étant maître de tout;}
   % Ga 4,2
   \verset
   {>ἀλλ’ ὑπὸ ἐπιτρόπους ἐστὶν καὶ οἰκονόμους
@@ -786,28 +796,28 @@
   % Ga 4,4
   \verset
   {ὅτε δὲ ἦλθεν τὸ πλήρωμα τοῦ χρόνου,
-    ἐξαπέστειλεν ὁ θεὸς τὸν υἱὸν αὐτοῦ,
-    >γενόμενον ἐκ γυναικός,
-    >γενόμενον ὑπὸ νόμον,}
+    > ἐξαπέστειλεν ὁ θεὸς τὸν υἱὸν αὐτοῦ,
+    >> γενόμενον ἐκ γυναικός,
+    >>> γενόμενον ὑπὸ νόμον,}
   {Mais, quand est venu l’accomplissement du temps,
-    Dieu a envoyé son Fils,
-    >né d’une femme
-    >et soumis à la Loi,}
+    > Dieu a envoyé son Fils,
+    >> né d’une femme
+    >>> et soumis à la Loi,}
   % Ga 4,5
   \verset
-  {ἵνα τοὺς ὑπὸ νόμον ἐξαγοράσῃ,
-    >ἵνα τὴν υἱοθεσίαν ἀπολάβωμεν.}
-  {afin qu'il rachète ceux (qui sont) soumis à la Loi,
-    >afin que nous obtenions l'adoption filiale.}
+  {>>> ἵνα τοὺς ὑπὸ νόμον ἐξαγοράσῃ,
+    >> ἵνα τὴν υἱοθεσίαν ἀπολάβωμεν.}
+  {>>> afin qu'il rachète ceux (qui sont) soumis à la Loi,
+    >> afin que nous obtenions l'adoption filiale.}
   \bigskip
   % Ga 4,6
   \verset
   {Ὅτι δέ ἐστε υἱοί,
     ἐξαπέστειλεν ὁ θεὸς τὸ πνεῦμα τοῦ υἱοῦ αὐτοῦ εἰς τὰς καρδίας ἡμῶν
-    κρᾶζον· αββα ὁ πατήρ.}
+    > κρᾶζον· αββα ὁ πατήρ.}
   {Or, (ce qui montre) que vous êtes fils,
     (c'est que) Dieu a envoyé l’Esprit de son Fils dans nos cœurs,
-    criant: Abba, Père;}
+    > criant: Abba, Père;}
   % Ga 4,7
   \verset
   {ὥστε οὐκέτι εἶ δοῦλος
@@ -820,6 +830,7 @@
     >(tu es) aussi héritier par Dieu.}
 
 
+  \clearpage
   \subsection{De la volonté d'asservissement à l'invitation à la liberté (4,8 - 5,1)}
   \subsubsection{Un appel aux Galates pour que Christ soit formé en eux (4,8-20)}
 
@@ -911,9 +922,9 @@
   % Ga 4,19
   \verset
   {τέκνα μου, οὓς πάλιν ὠδίνω
-    μέχρις οὗ μορφωθῇ Χριστὸς ἐν ὑμῖν·}
+    > μέχρις οὗ μορφωθῇ Χριστὸς ἐν ὑμῖν·}
   {mes petits enfants que, dans la douleur, j’enfante de nouveau,
-    jusqu’à ce que Christ soit formé en vous.}
+    > jusqu’à ce que Christ soit formé en vous.}
   % Ga 4,20
   \verset
   {ἤθελον δὲ παρεῖναι πρὸς ὑμᾶς ἄρτι
@@ -923,6 +934,7 @@
     >pour trouver le ton qui convient,
     car je suis dans l'embarras avec vous.}
 
+  \clearpage
   \subsubsection{Les Galates, enfants de la femme libre, héritiers de la promesse}
   % Ga 4,21
   \verset
@@ -998,10 +1010,10 @@
   \verset
   {ἀλλ’ ὥσπερ τότε ὁ κατὰ σάρκα γεννηθεὶς
     >ἐδίωκεν τὸν κατὰ πνεῦμα,
-    >>οὕτως καὶ νῦν.}
+    οὕτως καὶ νῦν.}
   {Mais, de même que celui qui était né selon la chair
     >persécutait alors celui qui était né selon l’Esprit,
-    >>ainsi en est-il encore maintenant.}
+    ainsi en est-il encore maintenant.}
   % Ga 4,30
   \verset
   {ἀλλὰ τί λέγει ἡ γραφή;
@@ -1115,6 +1127,7 @@
   {Qu’ils aillent donc jusqu’à se mutiler tout à fait,
     >ceux qui sèment le désordre parmi vous!}
 
+  \clearpage
   \subsubsection{La charité, fruit de l'Esprit, guide de la liberté (5,13-16)}
   % Ga 5,13
   \verset
@@ -1135,9 +1148,9 @@
   % Ga 5,15
   \verset
   {εἰ δὲ ἀλλήλους δάκνετε καὶ κατεσθίετε,
-    βλέπετε μὴ ὑπ’ ἀλλήλων ἀναλωθῆτε.}
+    > βλέπετε μὴ ὑπ’ ἀλλήλων ἀναλωθῆτε.}
   {Mais, si vous vous mordez et vous dévorez les uns les autres,
-    prenez garde que vous ne soyez consumés les uns par les autres.}
+    > prenez garde que vous ne soyez consumés les uns par les autres.}
   \bigskip
   % Ga 5,16
   \verset
@@ -1220,6 +1233,7 @@
   {Ne devenons pas remplis de vaine gloire,
     >nous provoquant les uns les autres,
     >nous enviant les uns les autres.}
+  \clearpage
   \subsubsection{Au service des frères (6,1-10)}
   \chapitre{6}
   % Ga 6,1
@@ -1227,11 +1241,11 @@
   {Ἀδελφοί, ἐὰν καὶ προλημφθῇ ἄνθρωπος ἔν τινι παραπτώματι,
     ὑμεῖς οἱ πνευματικοὶ καταρτίζετε τὸν τοιοῦτον ἐν πνεύματι πραΰτητος,
     >σκοπῶν σεαυτὸν
-    >μὴ καὶ σὺ πειρασθῇς.}
+    >> μὴ καὶ σὺ πειρασθῇς.}
   {Frères, s’il arrive à quelqu’un d’être pris en faute,
     vous, les spirituels, rétablissez-le dans un esprit de douceur;
     >en prenant garde à toi-même
-    >de peur que tu ne sois aussi tenté.}
+    >> de peur que tu ne sois aussi tenté.}
   % Ga 6,2
   \verset
   {Ἀλλήλων τὰ βάρη βαστάζετε
@@ -1330,10 +1344,10 @@
   \verset
   {Ἐμοὶ δὲ μὴ γένοιτο καυχᾶσθαι
     >εἰ μὴ ἐν τῷ σταυρῷ τοῦ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ,
-    δι’ οὗ ἐμοὶ κόσμος ἐσταύρωται κἀγὼ κόσμῳ.}
+    > δι’ οὗ ἐμοὶ κόσμος ἐσταύρωται κἀγὼ κόσμῳ.}
   {Or pour moi, qu'il ne m'arrive pas de trouver un motif de fierté
     >sinon dans la Croix de notre Seigneur Jésus Christ,
-    par laquelle pour moi le monde est crucifié, et moi pour le monde.}
+    > par laquelle pour moi le monde est crucifié, et moi pour le monde.}
   % Ga 6,15
   \verset
   {οὔτε γὰρ περιτομή τί ἐστιν
