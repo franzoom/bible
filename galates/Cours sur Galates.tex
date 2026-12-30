@@ -1,0 +1,35 @@
+% Document principal du cours sur Galates : c'est lui qu'on compile.
+\documentclass[12pt,a4paper,twoside]{article}
+\input{../assets/style.tex}
+\geometry{footskip=8mm} % distance entre le bas du texte et le numéro de page
+% numéro de page du côté extérieur : à gauche (L) sur les pages paires (E), à droite (R) sur les impaires (O)
+\fancyfoot{}
+\fancyfoot[LE,RO]{\footnotesize\thepage}
+
+\begin{document}
+
+%%%% page de garde (page 1, même présentation que le cours sur Ézéchiel) %%%%
+\thispagestyle{empty}
+~
+\vspace{10em}
+\begin{center}
+  \fontsize{50}{70}\selectfont Πρὸς Γαλάτας\\[0.3em]
+  \fontsize{40}{40}\selectfont \textsc{Lettre aux Galates} \par
+  \vspace{0.5em}
+  \Large Travaux Dirigés de lecture du texte \\
+  \normalsize
+  \vfill
+  \includegraphics[width=4cm]{../assets/seminaire_lyon.png}\\
+  \vspace{-1em}
+  SÉMINAIRE SAINT-IRÉNÉE\\
+  \textit{François Labadens, année 2026-2027}
+\end{center}
+\clearpage
+
+\input{"Ga presentation.tex"}
+\newpage
+\input{../assets/methode.tex}
+\newpage
+\input{"Ga texte.tex"}
+
+\end{document}

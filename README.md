@@ -12,7 +12,14 @@ Les macros et leur syntaxe sont décrites dans assets/versets.tex, commun à Gal
 - un / après les > met toute la ligne en italique.
 Les titres (\section*, \subsection*) et les espacements écrits hors de \verset ne s'écrivent qu'une fois, du côté français.
 
-Pour Galates, le texte est dans galates/galates.tex.
+Chaque cours a un document principal, qui appelle les différentes parties et produit le PDF final : c'est lui qu'il faut compiler.
+Ce qui est commun aux cours est dans assets/ :
+- style.tex : mise en page, polices et titres (\stylestructure passe le texte biblique en 14pt avec des titres de structure) ;
+- versets.tex : macros des versets ;
+- methode.tex : méthode de lecture d'un texte biblique.
+Après une modification dans assets/, recompiler les deux cours.
+
+Pour Galates, le texte est dans galates/Ga texte.tex et la présentation dans galates/Ga presentation.tex, inclus dans galates/Cours sur Galates.tex.
 Pour Ézéchiel, le texte est dans ezechiel/Ez 33-37.tex, inclus dans ezechiel/Cours sur Ezechiel.tex, qui produit directement le PDF final (introduction, puis hébreu et français en vis-à-vis).
 
 La compilation se fait par LuaLaTeX

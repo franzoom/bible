@@ -1,0 +1,121 @@
+% Style commun à tous les cours (Ézéchiel, Galates...).
+% À inclure dans le préambule : \input{../assets/style.tex}
+% Les réglages propres à un cours vont dans son document principal, après cette ligne.
+
+\usepackage{parskip}  %gestion des espaces entre paragraphes
+\usepackage{enumitem}
+\def \verseSpace{\vskip 0.45em}
+\def \parSpace{\vskip 1.2em}
+\def \decalage{\hspace*{0.5cm}~}
+
+\usepackage{titlesec} %gestion des formats de titre
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+%\usepackage{multicol}
+\usepackage{microtype} %utiliser toutes les caractéristiques de la police et pour condenser les lignes
+%\usepackage{adjmulticol}
+\usepackage{fancyhdr}
+\usepackage{amsmath} %pour permettre de faire des tableaux (et gérer les accolades)
+\usepackage[french]{babel}
+\usepackage{libertine} %police utilisée
+\usepackage{pifont} %bibliothèque de symboles
+\usepackage{twemojis} %bibliothèque de symboles
+\usepackage[normalem]{ulem} %pour entourer les mots
+
+
+\usepackage{polyglossia}
+\setdefaultlanguage{french}
+\setotherlanguages{hebrew,greek}
+\newfontfamily\hebrewfont[Script=Hebrew]{SBL Hebrew}
+\newfontfamily\greekfont[Script=Greek]{SBL Greek}
+
+\usepackage{mdframed} %pour faire des lignes verticales
+\newmdenv[ %config de l'environnement de mdframes pour avoir une barre vertical à gauche du texte
+  usetwoside=false, %sinon la marge change de côté sur les pages paires
+  topline=false,
+  bottomline=false,
+  rightline=false,
+  skipabove=\topsep,
+  skipbelow=\topsep,
+  leftmargin=10pt,
+  rightmargin=0pt,
+  innertopmargin=0pt,
+  innerbottommargin=0pt
+]{siderules}
+
+
+\geometry{
+  left=10mm,
+  right=10mm,
+  top=15mm,
+  bottom=15mm
+}
+
+\raggedbottom % sinon twoside étire les pages pour les remplir jusqu'en bas
+
+\titleformat{\section}
+{\Large\bfseries\scshape\global\rappelchapitretrue}{\thesection}{5em}{}
+\titleformat{\subsection}
+{\normalfont\large\bfseries\global\rappelchapitretrue}{\thesubsection}{1em}{}
+
+
+%%%gestion de en-tête et pieds de page
+\pagestyle{fancy}
+\fancyhf{} % Efface les en-têtes et pieds de page par défaut
+\fancyfoot[R]{\footnotesize{page \thepage}} % Affiche le numéro de page centré dans le pied de page
+\renewcommand{\headrulewidth}{0pt} % Supprime la ligne horizontale en haut de chaque page
+
+%%%%% versets : \verset{langue originale}{français} (voir la syntaxe dans ce fichier) %%%%%
+\input{../assets/versets.tex}
+
+%%%%% \stylestructure : texte biblique en 14pt, avec des titres qui en montrent la structure %%%%%
+% À appeler juste avant le texte (utilisé par Galates) ; les pages qui précèdent gardent le style normal.
+% \section{...} : partie (son numéro I, II... n'est pas affiché, mais sert aux niveaux suivants)
+% \subsection{...} : I.1, I.2...   \subsubsection{...} : a), b)...
+% avec une étoile (\section*{...} etc.) : titre sans numéro, comme dans l'ouverture
+\newif\ifsectionsuivante
+\newcommand{\stylestructure}{%
+  \clearpage
+  \taillequatorze
+  \setlength{\parskip}{0pt plus 1pt}%
+  \setlength{\parfillskip}{0pt plus 1fil}%
+  \flushbottom % répartit les espaces pour remplir les pages jusqu'en bas
+  \microtypesetup{activate=false}% pas d'ajustement fin des lettres dans le texte biblique
+  \setlength{\emergencystretch}{3em}% évite que les longues lignes débordent dans la marge
+  \renewcommand{\thesection}{\Roman{section}}%
+  \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}%
+  \renewcommand{\thesubsubsection}{\alph{subsubsection}}%
+  \titleformat{\section}
+  {\Large\bfseries\scshape\filcenter\global\rappelchapitretrue}{}{0pt}{}%
+  % chaque \section commence sur une nouvelle double page (les deux langues ensemble)
+  % (sauf la première, déjà en haut de page : sinon une double page blanche la précéderait)
+  \global\sectionsuivantefalse
+  \newcommand{\sectionbreak}{\ifsectionsuivante\clearpage\fi\global\sectionsuivantetrue}%
+  \titleformat{\subsection}
+  {\large\bfseries\global\rappelchapitretrue}{\thesubsection}{1em}{}%
+  \titleformat{\subsubsection}
+  {\normalsize\bfseries\itshape}{\thesubsubsection)}{1em}{}%
+  % {retrait à gauche}{espace avant}{espace après} : valeurs par défaut, sauf le retrait de 1.5em
+  % (il faut les redonner ici pour qu'elles soient calculées en 14pt ; 21.72237pt = 3.5ex, etc.)
+  \titlespacing*{\section}{0pt}{21.72237pt plus 6.20639pt minus 1.24126pt}{14.2747pt plus 1.24126pt}%
+  \titlespacing*{\subsection}{0pt}{20.17076pt plus 6.20639pt minus 1.24126pt}{9.30959pt plus 1.24126pt}%
+  \titlespacing*{\subsubsection}{1.5em}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}%
+}
+% \commentaire{...} : texte de présentation sous un titre (centré, en gras italique)
+% le \vspace négatif rapproche le commentaire du titre qui le précède
+\newcommand{\commentaire}[1]{\par\vspace{-0.8em}%
+  {\centering\large\bfseries\itshape #1\par}\vspace{0.6em}}
+
+% passe le texte en 14pt au milieu d'un document en 12pt (tailles de la classe extarticle)
+\makeatletter
+\newcommand{\taillequatorze}{%
+  \renewcommand{\normalsize}{\@setfontsize\normalsize\@xivpt{17}}%
+  \renewcommand{\small}{\@setfontsize\small\@xiipt{14}}%
+  \renewcommand{\footnotesize}{\@setfontsize\footnotesize\@xpt\@xiipt}%
+  \renewcommand{\large}{\@setfontsize\large\@xviipt{22}}%
+  \renewcommand{\Large}{\@setfontsize\Large\@xxpt{25}}%
+  \setlength{\topskip}{14pt}%
+  \setlength{\maxdepth}{.5\topskip}%
+  \normalsize}
+\makeatother

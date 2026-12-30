@@ -1,7 +1,10 @@
 \documentclass[12pt,a4paper,titlepage,twoside]{article}
 \author{}
 \date{}
-\input{./style.tex}
+\input{../assets/style.tex}
+% réglages propres à l'hébreu
+\def \psleftmargin{2em} %marge plus large : les chapitres ont deux chiffres
+\renewenvironment{colonnegauche}{\begin{hebrew}}{\end{hebrew}}
 \usepackage{array}
 \usepackage{url}
 
@@ -33,7 +36,7 @@
 \newpage
 \input{Ez vocabulaire.tex}
 \newpage
-\input{"Ez_introduction.tex"}
+\input{../assets/methode.tex}
 \newpage
 \input{"Ez bibliographie.tex"}
 \vspace{2em}

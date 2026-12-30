@@ -1,63 +1,9 @@
-% Galates : grec (pages de gauche) et TOB (pages de droite) en vis-à-vis,
-% synchronisés verset par verset grâce au paquet paracol.
-\documentclass[14pt,a4paper,twoside]{extarticle}
-\usepackage{xcolor}
-\usepackage{geometry}
-\usepackage{fancyhdr}
-\usepackage{titlesec} %gestion des formats de titre
+% !TEX root = Cours sur Galates.tex
+% Galates : grec (pages de gauche) et TOB (pages de droite) en vis-à-vis.
+% Syntaxe de \verset : voir ../assets/versets.tex ; titres : voir \stylestructure dans ../assets/style.tex
+\stylestructure
 
-\usepackage{fontspec}
-\usepackage{polyglossia}
-\setdefaultlanguage{french}
-\usepackage{libertine} %police utilisée
-\setlength{\emergencystretch}{3em} % évite que les longues lignes débordent dans la marge
-
-\geometry{
-  left=10mm,
-  right=10mm,
-  top=15mm,
-  bottom=15mm,
-  footskip=8mm % distance entre le bas du texte et le numéro de page
-}
-
-%%%%% titres (n'apparaissent que du côté français) %%%%%
-% \section{...} : partie (son numéro I, II... n'est pas affiché, mais sert aux niveaux suivants)
-% \subsection{...} : I.1, I.2...   \subsubsection{...} : a), b)...
-% avec une étoile (\section*{...} etc.) : titre sans numéro, comme dans l'ouverture
-\renewcommand{\thesection}{\Roman{section}}
-\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
-\renewcommand{\thesubsubsection}{\alph{subsubsection}}
-\titleformat{\section}
-{\Large\bfseries\scshape\filcenter\global\rappelchapitretrue}{}{0pt}{}
-% chaque \section commence sur une nouvelle double page (grec et français ensemble)
-% (sauf la première, déjà en haut de page : sinon une double page blanche la précéderait)
-\newif\ifsectionsuivante
-\newcommand{\sectionbreak}{\ifsectionsuivante\clearpage\fi\global\sectionsuivantetrue}
-\titleformat{\subsection}
-{\large\bfseries\global\rappelchapitretrue}{\thesubsection}{1em}{}
-\titleformat{\subsubsection}
-{\normalsize\bfseries\itshape}{\thesubsubsection)}{1em}{}
-% 1.5em : retrait à gauche ; les deux autres valeurs (espace avant, après) sont celles par défaut
-\titlespacing*{\subsubsection}{1.5em}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
-% \commentaire{...} : texte de présentation sous un titre (centré, en gras italique)
-% le \vspace négatif rapproche le commentaire du titre qui le précède
-\newcommand{\commentaire}[1]{\par\vspace{-0.8em}%
-  {\centering\large\bfseries\itshape #1\par}\vspace{0.6em}}
-
-\setlength{\parindent}{0pt}
-
-%%%%% versets : \verset{grec}{français} (voir la syntaxe dans ce fichier) %%%%%
-\input{../assets/versets.tex}
-
-\begin{document}
-
-\pagestyle{fancy}
-\fancyhf{} % Efface les en-têtes et pieds de page par défaut
-% numéro de page du côté extérieur : à gauche (L) sur les pages paires (E), à droite (R) sur les impaires (O)
-\fancyfoot[LE,RO]{\footnotesize\thepage}
-\renewcommand{\headrulewidth}{0pt} % Supprime la ligne horizontale en haut de chaque page
-
-% page 1 blanche : le grec doit commencer sur une page paire (à gauche)
+% le grec doit commencer sur une page paire (à gauche)
 \pagegauche
 
 % [1]*{2} : la colonne 0 (grec) va sur la page de gauche,
@@ -1385,4 +1331,3 @@
     Amen.}
 
 \end{paracol}
-\end{document}
