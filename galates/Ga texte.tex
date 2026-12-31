@@ -9,7 +9,9 @@
 % [1]*{2} : la colonne 0 (grec) va sur la page de gauche,
 % la colonne 1 (TOB) sur la page de droite en vis-à-vis
 \begin{paracol}[1]*{2}
-  \switchcolumn[1] % tout ce qui est hors \verset (titres...) va dans la colonne française
+  % tout ce qui est hors \verset (titres...) va dans cette colonne : 0 = grec, 1 = français
+  \renewcommand{\colonnetitres}{0}
+  \switchcolumn[\colonnetitres]
 
   \chapitre{1}
 
@@ -53,21 +55,23 @@
     >>> κατὰ τὸ θέλημα τοῦ θεοῦ καὶ πατρὸς ἡμῶν,}
   {>> qui s’est livré pour nos péchés,
     >>> afin de nous arracher à ce siècle du mal,
-    >>> conformément à la volonté de Dieu, qui est notre Père.}
+    >>> conformément à la volonté de Dieu, qui est notre Père,}
   % Ga 1,5
   \verset
-  {>>>> ᾧ ἡ δόξα εἰς τοὺς αἰῶνας τῶν αἰώνων, ἀμήν.}
-  {>>>> à qui est la gloire pour les siècles des siècles. Amen.}
+  {>>>> ᾧ ἡ δόξα εἰς τοὺς αἰῶνας τῶν αἰώνων,
+    >>>>ἀμήν.}
+  {>>>> à qui est la gloire pour les siècles des siècles.
+    >>>>Amen.}
 
   \clearpage
   \subsubsection{Exorde: l'intangibilité de l'Évangile paulinien}
   % Ga 1,6
   \verset
   {Θαυμάζω ὅτι οὕτως ταχέως μετατίθεσθε
-    > ἀπὸ τοῦ καλέσαντος ὑμᾶς ἐν χάριτι [Χριστοῦ]
+    > ἀπὸ τοῦ καλέσαντος ὑμᾶς ἐν χάριτι [Χριστοῦ]\footnote{NA\textsuperscript{27} met \grec{Χριστοῦ} entre crochets pour signifier l'incertitude de la présence de \textit{Christ} dans cette phrase. Des témoins anciens tels que \papyrus{46} ou Marcion ne l'emploient pas. \grec{Χριστοῦ} pourrait donc être un ajout ultérieur, sans certitude.}
     >> εἰς ἕτερον εὐαγγέλιον,}
   {Je m'étonne qu'ainsi rapidement vous vous détourniez
-    > de celui qui vous a appelés par la grâce (du Christ),
+    > de celui qui vous a appelés par la grâce [du Christ],
     >> pour passer à un évangile différent.}
   % Ga 1,7
   \verset
@@ -86,7 +90,7 @@
     > παρ’ ὃ εὐηγγελισάμεθα ὑμῖν,
     ἀνάθεμα ἔστω.}
   {Mais si nous ou un ange du ciel,
-    (vous) annonçait un évangile
+    [vous] annonçait un évangile
     > différent de celui que nous vous avons annoncé,
     qu’il soit anathème!}
   % Ga 1,9

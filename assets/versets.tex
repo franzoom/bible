@@ -51,6 +51,11 @@
 % exécuté à chaque nouveau verset (rien par défaut ; sert au plan automatique de style.tex)
 \newcommand{\apresverset}{}
 
+% colonne où va tout ce qui est hors \verset (titres...) : 0 = langue originale, 1 = français
+% (à redéfinir juste après \begin{paracol}, suivi de \switchcolumn[\colonnetitres])
+\newcommand{\colonnetitres}{1}
+\newcommand{\retourtitres}{\ifnum\colonnetitres=1 \else\switchcolumn[\colonnetitres]\fi}
+
 % --- mécanique interne (pas besoin d'y toucher) ---
 \makeatletter
 \newcount\verset@niv
@@ -87,10 +92,13 @@
 \def\verset@mangeespace{\afterassignment\verset@sauteB\let\verset@tmp= }
 % fin de ligne dans un verset : nouvelle ligne (l'italique s'arrête), puis lecture du niveau
 \def\verset@nl{\par\upshape\verset@niveau}
+% note de bas de page appelée dans un verset : sans le retrait du verset
+\def\verset@makefntext#1{\leftskip\z@skip \hangindent\z@ \verset@note{#1}}
 \begingroup
 \catcode`\^^M=\active%
 \gdef\verset@lignes{\catcode`\^^M=\active\let^^M\verset@nl}%
 \gdef\versetpar#1{{\setlength{\parskip}{0pt}\let^^M\verset@nl%
+  \let\verset@note\@makefntext \let\@makefntext\verset@makefntext%
   \verset@premieretrue\verset@niveau#1\par}}%
 \endgroup
 \newcommand{\verset}{\begingroup\verset@lignes\verset@saute\verset@lireA}
@@ -98,10 +106,10 @@
 \def\verset@lireB#1#2{\endgroup\stepcounter{verset}\apresverset
   \switchcolumn[0]*\begin{colonnegauche}\versetpar{#1}\end{colonnegauche}%
   \switchcolumn[1]\versetpar{#2}%
-  \global\rappelchapitrefalse}
+  \global\rappelchapitrefalse\retourtitres}
 \makeatother
 \newcommand{\horsverset}[2]{\switchcolumn[0]*\begin{colonnegauche}{\setlength{\parskip}{0pt}#1\par}\end{colonnegauche}%
-  \switchcolumn[1]{\setlength{\parskip}{0pt}#2\par}}
+  \switchcolumn[1]{\setlength{\parskip}{0pt}#2\par}\retourtitres}
 
 % compteurs communs aux deux colonnes (paracol les sépare par défaut)
 \globalcounter{chapitre}

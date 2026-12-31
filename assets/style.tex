@@ -19,6 +19,7 @@
 \usepackage{amsmath} %pour permettre de faire des tableaux (et gérer les accolades)
 \usepackage[french]{babel}
 \usepackage{libertine} %police utilisée
+\usepackage[bottom]{footmisc} % notes toujours en bas de la page, même si elle n'est pas pleine
 \usepackage{pifont} %bibliothèque de symboles
 \usepackage{twemojis} %bibliothèque de symboles
 \usepackage[normalem]{ulem} %pour entourer les mots
@@ -71,6 +72,11 @@
 \makeatletter
 \newcommand{\grec}[1]{{\fontsize{\dimexpr 0.92\dimexpr\f@size pt\relax\relax}{\f@baselineskip}\selectfont #1}}
 \makeatother
+
+% \papyrus{46} : sigle d'un papyrus du Nouveau Testament (P gothique et numéro en exposant)
+% (la police du texte n'a pas ce caractère : on le prend dans Libertinus Math)
+\newfontfamily\policepapyrus{LibertinusMath-Regular.otf}
+\newcommand{\papyrus}[1]{{\policepapyrus\symbol{"1D513}}\textsuperscript{#1}}
 
 %%%%% versets : \verset{langue originale}{français} (voir la syntaxe dans ce fichier) %%%%%
 \input{../assets/versets.tex}
@@ -130,7 +136,7 @@
 %%%%% \plandutexte : plan automatique du texte biblique (titres, versets et pages) %%%%%
 % Il se remplit tout seul à partir des \section, \subsection, \subsubsection et \commentaire
 % qui suivent \stylestructure. Les versets sont calculés (voir plan.lua) : une référence écrite
-% à la fin d'un titre n'est pas reprise. La page est celle du titre, du côté français.
+% à la fin d'un titre n'est pas reprise. La page est celle où se trouve le titre.
 % (le fichier est créé vide s'il manque : latexmk le surveille et recompile dès que le plan change)
 \newcommand{\plandutexte}{%
   \directlua{
