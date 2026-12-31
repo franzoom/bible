@@ -1,0 +1,89 @@
+% !TEX root = Cours sur Galates.tex
+% Carte des trois passages de Paul en Galatie du sud.
+% Toutes les positions sont en (longitude,latitude) ; les trajets et les dates sont approximatifs.
+% minipage : la carte et sa légende restent sur la même page
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\colorlet{voyageA}{red!75!black}
+\colorlet{voyageB}{blue!70!black}
+\colorlet{voyageC}{green!45!black}
+\tikzset{
+  voyage/.style={line width=1.1pt,rounded corners=2pt},
+  sens/.style={postaction={decorate,decoration={markings,mark=at position #1 with {\arrow{Stealth[length=2.2mm]}}}}},
+  voyage1/.style={voyage,voyageA},
+  voyage2/.style={voyage,voyageB,dash pattern=on 5pt off 2pt},
+  voyage3/.style={voyage,voyageC,dash pattern=on 1.2pt off 1.6pt}}
+\begin{tikzpicture}[x=1.6cm,y=2.05cm, % taille de la carte ; garder le rapport y/x = 1.28
+  terre/.style={fill=black!3,draw=black!55,line width=.4pt},
+  lac/.style={fill=cyan!12,draw=black!40,line width=.3pt},
+  fleuve/.style={draw=cyan!30!black!25,line width=.4pt},
+  region/.style={font=\footnotesize\scshape,text=black!55},
+  ville/.style={font=\scriptsize,inner sep=2.5pt},
+  numero/.style={circle,fill=#1,text=white,font=\scriptsize\bfseries,inner sep=1.3pt}]
+  \begin{scope}
+    \clip (26,35.6) rectangle (37.2,40.4);
+    \fill[cyan!12] (26,35.6) rectangle (37.2,40.4);
+    \input{../assets/cotes-anatolie.tex}
+    % région visitée
+    \fill[orange!85!black,opacity=.18] plot[smooth cycle,tension=.6] coordinates
+      {(30.25,37.85) (30.6,38.5) (31.4,38.65) (32.5,38.4) (33.5,38.05) (33.85,37.45) (33.4,37.08) (32.4,37.1) (31.3,37.25) (30.5,37.4)};
+    % limites de la province de Galatie
+    \draw[dashed,line width=.8pt,black!60] plot[smooth cycle,tension=.5] coordinates
+      {(31,40.3) (31.6,40.9) (32.6,41.3) (34,41.4) (35,41.2) (35.9,40.95) (36.5,40.5) (36.1,40) (35.4,39.7) (35.1,39.2) (34.3,38.8) (34,38.2) (34.1,37.6) (33.9,37.1) (33.2,36.9) (32.2,36.92) (31.2,37.12) (30.4,37.2) (29.85,37.65) (29.9,38.3) (30.45,38.85) (30.75,39.5)};
+    \node[region] at (28,38.75) {Asie};
+    \node[region] at (27.6,39.45) {Mysie};
+    \node[region] at (31.7,38.72) {Phrygie};
+    \node[region] at (30.45,37.6) {Pisidie};
+    \node[region] at (33.3,37.7) {Lycaonie};
+    \node[region] at (35.6,37.25) {Cilicie};
+    \node[region] at (35.9,38.7) {Cappadoce};
+    \node[region] at (36.75,35.85) {Syrie};
+    \node[font=\large\scshape\bfseries,text=black!65] at (33.2,39.45) {Galatie};
+    \node[font=\small\itshape,text=cyan!50!black] at (29.95,35.95) {mer Méditerranée};
+    % 1er voyage : arrivée de Chypre, aller et retour jusqu'à Derbé, départ d'Attalia
+    \draw[voyage1,sens=.6] (32.3,35.5) to[bend left=8] (30.9,36.94);
+    \draw[voyage1,{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}] (30.88,37.02) to[bend right=20] (31.12,38.22);
+    \draw[voyage1,{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}] (31.2,38.21) -- (32.41,37.8) -- (32.25,37.53) -- (33.27,37.28);
+    \draw[voyage1] (30.85,36.96) -- (30.7,36.88);
+    \draw[voyage1,sens=.55] (30.7,36.88) .. controls (31.2,35.75) and (34,35.75) .. (35.93,36.1);
+    % 2e voyage : par la Cilicie, puis vers Troas
+    \draw[voyage2] (36.1,36.27) -- (36.1,36.72) -- (35.5,36.95) -- (34.9,36.92) -- (34.75,37.3) -- (33.36,37.35) -- (32.34,37.6) -- (32.49,37.87) -- (31.19,38.31) -- (30.5,38.95) -- (29.6,39.6) -- (28,39.75) -- (26.25,39.77);
+    % 3e voyage : même route, puis vers Éphèse par le haut pays
+    \draw[voyage3] (36.18,36.27) -- (36.18,36.78) -- (35.53,37.02) -- (34.98,37) -- (34.82,37.37) -- (33.43,37.42) -- (32.44,37.65) -- (32.59,37.93) -- (31.23,38.4) -- (30.3,38.42) -- (28.8,38.15) -- (27.4,37.97);
+    % flèches des voyages 2 et 3 : \fleche{couleur}{début du segment}{fin du segment}
+    \newcommand{\fleche}[3]{\path[#1,sens=.6] #2 -- #3;}
+    \fleche{voyageB}{(34.75,37.3)}{(33.36,37.35)}
+    \fleche{voyageB}{(32.49,37.87)}{(31.19,38.31)}
+    \fleche{voyageB}{(30.5,38.95)}{(29.6,39.6)}
+    \fleche{voyageB}{(28,39.75)}{(26.25,39.77)}
+    \fleche{voyageC}{(34.82,37.37)}{(33.43,37.42)}
+    \fleche{voyageC}{(32.59,37.93)}{(31.23,38.4)}
+    \fleche{voyageC}{(30.3,38.42)}{(28.8,38.15)}
+    \fleche{voyageC}{(28.8,38.15)}{(27.4,37.97)}
+    % numéros
+    \node[numero=voyageA] at (32.02,35.83) {1};
+    \node[numero=voyageB] at (28.9,39.69) {2};
+    \node[numero=voyageC] at (29.45,38.27) {3};
+    % villes : \lieu{(position)}{côté du nom}{nom}
+    \newcommand{\lieu}[3]{\fill #1 circle[radius=1.7pt]; \node[ville,#2] at #1 {#3};}
+    \lieu{(31.19,38.31)}{below left,align=right,xshift=-3pt}{Antioche\\de Pisidie}
+    \lieu{(32.49,37.87)}{above right,yshift=2pt}{Iconium}
+    \lieu{(32.34,37.6)}{below left}{Lystre}
+    \lieu{(33.36,37.35)}{below,yshift=-2pt}{Derbé}
+    \lieu{(30.85,36.96)}{above left}{Pergé}
+    \lieu{(30.7,36.88)}{below left}{Attalia}
+    \lieu{(34.9,36.92)}{below left}{Tarse}
+    \lieu{(36.16,36.2)}{right,align=left}{Antioche\\de Syrie}
+    \lieu{(27.34,37.94)}{below right}{Éphèse}
+    \lieu{(26.16,39.75)}{below right}{Troas}
+    \lieu{(32.86,39.94)}{right}{Ancyre}
+  \end{scope}
+  \draw[black!60] (26,35.6) rectangle (37.2,40.4);
+  \draw[line width=.8pt] (26.3,35.8) -- node[above,font=\scriptsize]{200 km} (28.6,35.8) (26.3,35.76) -- (26.3,35.84) (28.6,35.76) -- (28.6,35.84);
+\end{tikzpicture}\\[.5em]
+{\small \textbf{Les trois passages de Paul en Galatie du sud} (dates et trajets approximatifs)\\[.3em]
+\begin{tabular}{@{}cll@{}}
+  \tikz[baseline=-.6ex]\draw[voyage1](0,0)--(1,0); & \textbf{1.} vers 42-45 & fondation, de Pergé à Derbé et retour (Ac 13,13 - 14,25)\\
+  \tikz[baseline=-.6ex]\draw[voyage2](0,0)--(1,0); & \textbf{2.} avant 50 & de la Cilicie vers la Phrygie et Troas (Ac 15,41 - 16,8)\\
+  \tikz[baseline=-.6ex]\draw[voyage3](0,0)--(1,0); & \textbf{3.} vers 52-53 & par la Galatie et la Phrygie, jusqu'à Éphèse (Ac 18,23; 19,1)\\
+\end{tabular}}
+\end{minipage}\par

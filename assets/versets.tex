@@ -48,6 +48,9 @@
   \ifrappelchapitre{\textdir TLT\arabic{chapitre}}\fi\hfil
   {\textdir TLT\small\textsuperscript{\arabic{verset}}}}\hspace{\pslabelsep}}}
 
+% exécuté à chaque nouveau verset (rien par défaut ; sert au plan automatique de style.tex)
+\newcommand{\apresverset}{}
+
 % --- mécanique interne (pas besoin d'y toucher) ---
 \makeatletter
 \newcount\verset@niv
@@ -92,7 +95,7 @@
 \endgroup
 \newcommand{\verset}{\begingroup\verset@lignes\verset@saute\verset@lireA}
 \def\verset@lireA#1{\verset@saute{\verset@lireB{#1}}}
-\def\verset@lireB#1#2{\endgroup\stepcounter{verset}%
+\def\verset@lireB#1#2{\endgroup\stepcounter{verset}\apresverset
   \switchcolumn[0]*\begin{colonnegauche}\versetpar{#1}\end{colonnegauche}%
   \switchcolumn[1]\versetpar{#2}%
   \global\rappelchapitrefalse}

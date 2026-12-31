@@ -1,6 +1,8 @@
 % Document principal du cours sur Galates : c'est lui qu'on compile.
 \documentclass[12pt,a4paper,twoside]{article}
 \input{../assets/style.tex}
+\usepackage{tikz} %pour les cartes
+\usetikzlibrary{arrows.meta,decorations.markings}
 \geometry{footskip=8mm} % distance entre le bas du texte et le numéro de page
 % numéro de page du côté extérieur : à gauche (L) sur les pages paires (E), à droite (R) sur les impaires (O)
 \fancyfoot{}
@@ -26,9 +28,17 @@
 \end{center}
 \clearpage
 
-\input{"Ga presentation.tex"}
+\input{"Ga introduction.tex"}
 \newpage
 \input{../assets/methode.tex}
+\newpage
+\input{"Ga rhetorique.tex"}
+\newpage
+\input{"Ga plan.tex"}
+\newpage
+\input{"Ga traduction.tex"}
+\vspace{2em}
+\input{"Ga bibliographie.tex"}
 \newpage
 \input{"Ga texte.tex"}
 
