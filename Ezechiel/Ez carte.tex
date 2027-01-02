@@ -1,0 +1,72 @@
+% !TEX root = Cours sur Ezechiel.tex
+% Carte de la déportation de Juda à Babylone.
+% Toutes les positions sont en (longitude,latitude) ; le trajet et les limites de l'empire sont approximatifs.
+% minipage : la carte et sa légende restent sur la même page
+\par\noindent\begin{minipage}{\linewidth}\centering
+\colorlet{empire}{green!45!black}
+\colorlet{deportation}{red!70!black}
+\tikzset{trajet/.style={deportation,line width=1.5pt,-{Stealth[length=3mm]}}}
+\begin{tikzpicture}[x=.65cm,y=.78cm, % taille de la carte ; garder le rapport y/x = 1.2
+  terre/.style={fill=black!3,draw=black!55,line width=.4pt},
+  lac/.style={fill=cyan!12,draw=black!40,line width=.3pt},
+  fleuve/.style={draw=cyan!60!black!60,line width=.5pt},
+  region/.style={font=\footnotesize\scshape,text=black!55},
+  eau/.style={font=\scriptsize\itshape,text=cyan!50!black},
+  ville/.style={font=\scriptsize,inner sep=2.5pt}]
+  \begin{scope}
+    \clip (30,29.3) rectangle (50.5,37.9);
+    \fill[cyan!12] (30,29.3) rectangle (50.5,37.9);
+    \input{../assets/cotes-proche-orient.tex}
+    % empire babylonien sous Nabuchodonosor (limites approximatives)
+    \path[fill=empire,fill opacity=.2,draw=empire,draw opacity=.5,dashed,line width=.6pt]
+      plot[smooth cycle,tension=.55] coordinates {
+        (34.3,31.35) (34.75,32.1) (35.0,32.85) (35.5,33.85) (35.95,34.6) (35.95,35.3) (35.9,35.9) (36.25,36.8) (37.6,37.55) (39.6,37.5) (41.6,36.9)
+        (43.3,36.75) (44.5,36.0) (44.9,34.6) (46.1,33.2) (47.4,31.9) (48.3,30.5) (47.2,30.2)
+        (45.2,30.5) (43.6,31.6) (42.2,33.2) (40.4,34.0) (38.4,34.0) (37.0,32.9) (36.4,31.6) (35.7,30.5) (34.4,30.4)};
+    % régions et eaux
+    \node[region] at (32.25,30.45) {Égypte};
+    \node[region] at (34.6,37.45) {Cilicie};
+    \node[region] at (41.7,36.3) {Assyrie};
+    \node[region] at (47.6,35.9) {Mèdes};
+    \node[region] at (49.4,31.6) {Élam};
+    \node[region] at (40.2,31.3) {Arabes};
+    \node[region,text=black!75,font=\footnotesize\scshape\bfseries,fill=empire!22,inner sep=.5pt] at (45.15,31.68) {Babylonie};
+    \node[region,text=black!75,font=\footnotesize\scshape\bfseries,fill=empire!22,inner sep=.5pt] at (35.3,31.05) {Juda};
+    \node[eau] at (32.2,33.3) {mer Méditerranée};
+    \node[eau,align=center] at (49.55,29.68) {golfe\\[-2pt]Persique};
+    \node[eau,rotate=-38] at (40.3,35.72) {Euphrate};
+    \node[eau,rotate=-62] at (43.95,34.75) {Tigre};
+    % trajet : vers le nord par Ribla, puis le long de l'Euphrate
+    \draw[trajet] plot[smooth,tension=.5] coordinates {
+      (35.23,31.78) (35.85,32.7) (36.3,33.51) (36.55,34.46) (36.75,35.13) (37.16,36.2)
+      (38.05,35.88) (39.0,35.72) (40.0,35.2) (40.75,34.45) (41.9,34.2) (42.75,33.55) (43.9,33.0) (44.42,32.54) (45.13,32.18)};
+    % villes : \lieu{(position)}{côté du nom}{nom}
+    \newcommand{\lieu}[3]{\fill #1 circle[radius=1.5pt]; \node[ville,#2] at #1 {#3};}
+    \lieu{(35.23,31.78)}{left,font=\footnotesize\bfseries}{Jérusalem}
+    \lieu{(35.2,33.27)}{left}{Tyr}
+    \lieu{(36.3,33.51)}{right}{Damas}
+    \lieu{(36.55,34.46)}{right}{Ribla}
+    \lieu{(36.75,35.13)}{right}{Hamat}
+    \lieu{(37.16,36.2)}{above left,xshift=3pt}{Alep}
+    \lieu{(38.02,36.83)}{above,xshift=-4pt}{Karkemish}
+    \lieu{(39.03,36.86)}{right}{Harrân}
+    \lieu{(38.27,34.55)}{right}{Tadmor}
+    \lieu{(40.89,34.55)}{above right}{Mari}
+    \lieu{(43.15,36.36)}{right}{Ninive}
+    \lieu{(43.26,35.46)}{left}{Assur}
+    \lieu{(44.42,32.54)}{below left,font=\footnotesize\bfseries}{Babylone}
+    \lieu{(45.23,32.13)}{right}{Nippour}
+    \lieu{(46.1,30.96)}{right}{Ur}
+    \lieu{(48.25,32.19)}{right}{Suse}
+    \lieu{(48.52,34.8)}{below}{Ecbatane}
+    % le Kebar, près de Nippour (emplacement probable) : lieu de la vocation d'Ézéchiel
+    \node[eau,align=left,anchor=west,inner sep=1.5pt] (kebar) at (46.75,33.6) {fleuve Kebar\\[-2pt](Ez 1,1)};
+    \draw[cyan!50!black,line width=.4pt] (kebar.west) -- (45.3,32.22);
+  \end{scope}
+  \draw[black!60] (30,29.3) rectangle (50.5,37.9);
+  % échelle : 300 km = 3,23° de longitude à cette latitude
+  \draw[line width=.8pt] (37.5,29.6) -- node[above,font=\scriptsize]{300 km} (40.73,29.6) (37.5,29.52) -- (37.5,29.68) (40.73,29.52) -- (40.73,29.68);
+\end{tikzpicture}\\[.4em]
+{\small\tikz[baseline=-.6ex]\draw[trajet](0,0)--(1,0); déportations de 605, 597, 586 et 582 av. J.-C.\quad
+\tikz[baseline=-.6ex]\fill[empire,opacity=.25](0,-.12)rectangle(.5,.12); empire babylonien (tracés approximatifs)}
+\end{minipage}\par
