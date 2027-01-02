@@ -29,7 +29,8 @@
 \setdefaultlanguage{french}
 \setotherlanguages{hebrew,greek}
 \newfontfamily\hebrewfont[Script=Hebrew]{SBL Hebrew}
-\newfontfamily\greekfont[Script=Greek]{SBL Greek}
+% SBL Greek n'a pas d'italique : il est simulé en penchant les lettres (citations de l'Ancien Testament)
+\newfontfamily\greekfont[Script=Greek,AutoFakeSlant=0.2]{SBL Greek}
 
 \usepackage{mdframed} %pour faire des lignes verticales
 \newmdenv[ %config de l'environnement de mdframes pour avoir une barre vertical à gauche du texte
@@ -67,10 +68,10 @@
 \fancyfoot[R]{\footnotesize{page \thepage}} % Affiche le numéro de page centré dans le pied de page
 \renewcommand{\headrulewidth}{0pt} % Supprime la ligne horizontale en haut de chaque page
 
-% \grec{...} : mot grec dans une phrase en français, un peu réduit car les lettres grecques
-% sont plus larges et paraissent plus grosses (0.92 = 92 % de la taille du texte autour)
+% \grec{...} : mot grec dans une phrase en français, en SBL Greek, un peu réduit pour avoir
+% la même hauteur que les lettres françaises (0.95 = 95 % de la taille du texte autour)
 \makeatletter
-\newcommand{\grec}[1]{{\fontsize{\dimexpr 0.92\dimexpr\f@size pt\relax\relax}{\f@baselineskip}\selectfont #1}}
+\newcommand{\grec}[1]{{\fontsize{\dimexpr 0.95\dimexpr\f@size pt\relax\relax}{\f@baselineskip}\greekfont #1}}
 \makeatother
 
 % \papyrus{46} : sigle d'un papyrus du Nouveau Testament (P gothique et numéro en exposant)

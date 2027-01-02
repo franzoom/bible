@@ -1,6 +1,8 @@
 % Document principal du cours sur Galates : c'est lui qu'on compile.
 \documentclass[12pt,a4paper,twoside]{article}
 \input{../assets/style.tex}
+% texte grec des versets en SBL Greek
+\renewenvironment{colonnegauche}{\greekfont}{}
 \usepackage{tikz} %pour les cartes
 \usetikzlibrary{arrows.meta,decorations.markings}
 \geometry{footskip=8mm} % distance entre le bas du texte et le numéro de page
@@ -15,7 +17,8 @@
 ~
 \vspace{10em}
 \begin{center}
-  \fontsize{50}{70}\selectfont Πρὸς Γαλάτας\\[0.3em]
+  % \vphantom : garde la hauteur de ligne de Linux Libertine, donc l'espace entre les deux titres
+  \fontsize{50}{70}\selectfont \vphantom{Πρὸς Γαλάτας}{\greekfont Πρὸς Γαλάτας}\\[0.3em]
   \fontsize{40}{40}\selectfont \textsc{Lettre aux Galates} \par
   \vspace{0.5em}
   \Large Travaux Dirigés de lecture du texte \\

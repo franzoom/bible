@@ -8,3 +8,6 @@
 **/indent.log
 .venv/
 **/*.plan
+# PDF finaux des cours : produits par la compilation (les PDF de assets/ restent suivis)
+/galates/*.pdf
+/[Ee]zechiel/*.pdf
